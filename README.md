@@ -36,7 +36,7 @@ The worker can start with a compatible Android phone and earphones. The patient 
 > [!IMPORTANT]
 > **Screening aid, not a diagnosis.** PaadRaksha is a supervised prototype. A clinician remains responsible for examination and care. Independent clinical validation is pending.
 
-[See the app](#a-screening-in-six-steps) · [Phone readiness](#phone-readiness) · [Hospital visit](#hospital-visit-and-clinical-validation) · [Test evidence](#what-we-tested) · [How it works](#inside-the-phone) · [Clinic economics](#clinic-pilot) · [Install](#try-the-prototype) · [Source map](#explore-the-source)
+[See the app](#a-screening-in-six-steps) · [Phone readiness](#phone-readiness) · [iQOO test plan](#iqoo-validation-plan) / [Clinician discussion](#hospital-visit-and-clinical-validation) · [Test evidence](#what-we-tested) · [How it works](#inside-the-phone) · [Clinic economics](#clinic-pilot) · [Install](#try-the-prototype) · [Source map](#explore-the-source)
 
 ## Why this visit matters
 
@@ -123,15 +123,27 @@ The app works without an internet permission. Keep records on the authorized dev
 
 ## Phone readiness
 
-**Our team tested screening on four Android phones spanning budget to high-end hardware.** We wanted to see how differences in vibration motors and cameras affect what a health worker can record.
+**Four phones reported by the team. Three named devices with result photos. One APK independently checked against its published checksum on the test phone.**
 
-| Evidence | What we can report |
-|---|---|
-| Four phones across price ranges | Team-reported screening tests. The exact APK, step coverage and outcomes for the other three phones have yet to be documented individually. |
-| Realme GT 6T, Android 16 | [Verified safety APK](docs/judge/PHONE.md). Three cold starts took 0.96 to 1.38 seconds. A completed visit and its follow-up date survived an app restart. |
-| Hardware limits in practice | The Realme offered seven usable vibration levels. When the threshold fell below that range, the app explained the uncertainty and showed **Monitor**. |
+The team grouped the devices by price tier for this demonstration. Each row describes a separate screening. Different results across visits cannot establish which phone measures more accurately.
 
-For a fair comparison, we will record each phone's model, Android version, APK checksum, calibration levels, capture retries, time to finish and whether History survives a restart. [Device test procedure](docs/evidence/phone_run.py)
+| Phone | Team tier | What the team observed |
+|---|---|---|
+| Samsung Galaxy M31 | Budget | **Monitor** in Limited mode. The app accepted 30 vibration trials with zero retries. The participant felt 13 of 18 presentations at the weakest setting. The exact threshold remained below the measurable range. |
+| vivo Y200e | Mid-range | **Normal** in Limited mode. The result screen showed a normal nerve screening result, manually felt pulses, a captured toe waveform and a clear photo check. |
+| realme GT 6T (RMX3853) | High-end | One photo shows a normal nerve result, felt pulses, a captured waveform and a clear photo check. A [separate verified Android 16 run](docs/judge/PHONE.md) returned **Monitor** with seven usable vibration levels. |
+
+**How to read Limited mode.** The badge describes a hardware constraint. The screening outcome depends on the evidence collected during that visit. On the M31, an accepted tap sequence still left the exact threshold unknown. A Normal screen on another visit does not establish clinical accuracy.
+
+**Evidence boundary.** Device names come from the team. The photographs show the app's output. Only the documented realme run has a verified APK hash, three cold starts (0.96 to 1.38 seconds) and a saved record confirmed after restart. The fourth handset remains undocumented. We omit identifiable visit photos from this comparison.
+
+### iQOO validation plan
+
+**Can an iQOO handset distinguish more low vibration settings?** Finer control could help when a person still feels the weakest available setting. We have no measured iQOO result yet.
+
+1. Install the [same APK](docs/evidence/round2/safety-release.json), record the model, Android version and vibration settings, then calibrate the handset.
+2. Repeat three screens under consistent conditions. Compare usable levels, below-range results, silent-trial responses, capture retries, elapsed time and restart persistence using the [device test procedure](docs/evidence/phone_run.py).
+3. Assess repeatability separately from clinical accuracy. Compare threshold estimates against a calibrated reference instrument under the [study plan](docs/CLINICAL_VALIDATION_PLAN.md) before making accuracy claims.
 
 ## What we tested
 
@@ -166,19 +178,35 @@ This [reproducible calculation](docs/evidence/compare.py) tests information loss
 
 ## Hospital visit and clinical validation
 
-**On 19 December 2026, our team visited a hospital to discuss PaadRaksha.** The team reports a positive response to exploring clinical validation. The scope of any agreement still needs written confirmation.
+**On 19 December 2026, our team discussed PaadRaksha with a clinician during a hospital visit.** The team reports interest in exploring validation. We have no written clinical endorsement, study approval or patient comparison results.
 
-| Stage | Evidence and next step |
+The next review will ask whether a worker can explain an uncertain result and choose the correct follow-up. We propose bringing two examples to the clinician, a below-range vibration result and a readable toe waveform with uncertain manual pulses.
+
+| Review question | Evidence we will collect |
 |---|---|
-| Hospital discussion | Initial interest reported by the team. No formal hospital endorsement or study approval is claimed. |
-| Clinical validation | Pending. Under the [independent study plan](docs/CLINICAL_VALIDATION_PLAN.md), compare each screening finding with its reference exam and document missed findings, false alarms and uncertain results. |
-| Clinic adoption | The [proposed pilot](docs/PILOT_PLAN.md) would measure documentation quality, staff time and follow-up. Pricing and purchase commitments remain unverified. |
+| Could the wording give false reassurance? | Record the clinician's suggested wording, the original screen and any changes made. |
+| How often does the app miss a finding or flag a concern unnecessarily? | Compare each check with an independent reference examination. Count missed findings, false alarms and unreadable tests separately. |
+| Does the recommended action match the clinician's plan? | Review disagreements before expanding use and document which cases need a repeat or professional assessment. |
+
+[Clinical evidence matrix](docs/CLINICAL_EVIDENCE.md) / [Proposed clinical study](docs/CLINICAL_VALIDATION_PLAN.md)
 
 ## Clinic pilot
 
 [Blank comparison workbook](docs/judge/Pilot-and-phone-checks.xlsx) · [Buyer and handset checklist](docs/judge/FIELD.md)
 
 **Who would pay?** An independent diabetes clinic owner. The worker uses the app, the clinician reviews findings, and the owner decides whether better documentation and follow-up justify the cost. We have no signed clinic, paid pilot or renewal yet.
+
+### What the clinic would pay for
+
+The proposed fee covers a completed record with findings, uncertainties and a follow-up plan that staff can retrieve. Retries and incomplete visits carry no extra software fee. The clinic still bears staff time and cleaning costs on every attempt.
+
+| Buyer question | Illustrative answer to test |
+|---|---|
+| What would a clinic pay monthly? | At ₹20 per completed visit, 100 completions cost ₹2,000 in software fees. |
+| What does a completed visit cost in practice? | With 80 completions from 100 attempts, eight staff minutes per attempt at ₹180/hour and ₹3 cleaning per attempt, the estimate is ₹53.75 per completion including software, before equipment and clinician time. |
+| When would we expand? | Start with one clinic, train a worker and compare against usual documentation. Seek a paid renewal only after reviewing completion, staff time, follow-up and clinical disagreements with the owner. |
+
+These are [planning assumptions](docs/UNIT_ECONOMICS.md). A clinician discussion does not establish buyer demand.
 
 ### The first 50 visits
 
