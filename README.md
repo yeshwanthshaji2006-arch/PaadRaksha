@@ -132,7 +132,15 @@ The app works without an internet permission. Keep records on the authorized dev
 
 See the [clinical limitations](docs/CLINICAL_LIMITATIONS.md) and [validation protocol](docs/CLINICAL_VALIDATION_PLAN.md) for the planned comparisons with reference examinations.
 
+## What the record preserves
+
+A **Monitor** label alone cannot tell the next worker whether the photo was skipped or the toe recording was unreadable. We compared a status-only summary against retaining the three check states across the [90 synthetic combinations](docs/evidence/synthetic-comparison.csv) in the [decision table](app/src/test/java/in/paadraksha/app/rules/DecisionTableTest.kt). The status uniquely identified the exact missing-check pattern in 1 of 90 cases. Retaining the three fields made it explicit in all 90 by construction. Of 78 cases with missing evidence, none had an expected Normal result.
+
+This [reproducible calculation](docs/evidence/compare.py) tests information loss in a simplified summary. A well-designed paper form can also retain the fields. We still need to measure actual retrieval time and completion rates against the clinic’s usual form.
+
 ## Clinic pilot
+
+[Blank comparison workbook](docs/judge/Pilot-and-phone-checks.xlsx) · [Buyer and handset checklist](docs/judge/FIELD.md)
 
 **Who would pay?** An independent diabetes clinic owner. The worker uses the app, the clinician reviews findings, and the owner decides whether better documentation and follow-up justify the cost. We have no signed clinic, paid pilot or renewal yet.
 

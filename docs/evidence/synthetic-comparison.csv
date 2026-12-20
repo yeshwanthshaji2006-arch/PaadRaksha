@@ -1,0 +1,91 @@
+nerve,toe,photo,expected,nerve_unknown,toe_missing,photo_missing
+ok,captured,clear,Normal,0,0,0
+ok,captured,known wound,Refer,0,0,0
+ok,captured,skipped,Monitor,0,0,1
+ok,flat,clear,Monitor,0,0,0
+ok,flat,known wound,Refer,0,0,0
+ok,flat,skipped,Monitor,0,0,1
+ok,one-sided,clear,Monitor,0,0,0
+ok,one-sided,known wound,Refer,0,0,0
+ok,one-sided,skipped,Monitor,0,0,1
+ok,unreadable,clear,Monitor,0,1,0
+ok,unreadable,known wound,Refer,0,1,0
+ok,unreadable,skipped,Monitor,0,1,1
+ok,skipped,clear,Monitor,0,1,0
+ok,skipped,known wound,Refer,0,1,0
+ok,skipped,skipped,Monitor,0,1,1
+reduced,captured,clear,Refer,0,0,0
+reduced,captured,known wound,Refer,0,0,0
+reduced,captured,skipped,Refer,0,0,1
+reduced,flat,clear,Refer,0,0,0
+reduced,flat,known wound,Refer,0,0,0
+reduced,flat,skipped,Refer,0,0,1
+reduced,one-sided,clear,Refer,0,0,0
+reduced,one-sided,known wound,Refer,0,0,0
+reduced,one-sided,skipped,Refer,0,0,1
+reduced,unreadable,clear,Refer,0,1,0
+reduced,unreadable,known wound,Refer,0,1,0
+reduced,unreadable,skipped,Refer,0,1,1
+reduced,skipped,clear,Refer,0,1,0
+reduced,skipped,known wound,Refer,0,1,0
+reduced,skipped,skipped,Refer,0,1,1
+failed,captured,clear,Repeat,1,0,0
+failed,captured,known wound,Refer,1,0,0
+failed,captured,skipped,Repeat,1,0,1
+failed,flat,clear,Repeat,1,0,0
+failed,flat,known wound,Refer,1,0,0
+failed,flat,skipped,Repeat,1,0,1
+failed,one-sided,clear,Repeat,1,0,0
+failed,one-sided,known wound,Refer,1,0,0
+failed,one-sided,skipped,Repeat,1,0,1
+failed,unreadable,clear,Repeat,1,1,0
+failed,unreadable,known wound,Refer,1,1,0
+failed,unreadable,skipped,Repeat,1,1,1
+failed,skipped,clear,Repeat,1,1,0
+failed,skipped,known wound,Refer,1,1,0
+failed,skipped,skipped,Repeat,1,1,1
+failed again,captured,clear,Monitor,1,0,0
+failed again,captured,known wound,Refer,1,0,0
+failed again,captured,skipped,Monitor,1,0,1
+failed again,flat,clear,Monitor,1,0,0
+failed again,flat,known wound,Refer,1,0,0
+failed again,flat,skipped,Monitor,1,0,1
+failed again,one-sided,clear,Monitor,1,0,0
+failed again,one-sided,known wound,Refer,1,0,0
+failed again,one-sided,skipped,Monitor,1,0,1
+failed again,unreadable,clear,Monitor,1,1,0
+failed again,unreadable,known wound,Refer,1,1,0
+failed again,unreadable,skipped,Monitor,1,1,1
+failed again,skipped,clear,Monitor,1,1,0
+failed again,skipped,known wound,Refer,1,1,0
+failed again,skipped,skipped,Monitor,1,1,1
+unreliable,captured,clear,Repeat,1,0,0
+unreliable,captured,known wound,Refer,1,0,0
+unreliable,captured,skipped,Repeat,1,0,1
+unreliable,flat,clear,Repeat,1,0,0
+unreliable,flat,known wound,Refer,1,0,0
+unreliable,flat,skipped,Repeat,1,0,1
+unreliable,one-sided,clear,Repeat,1,0,0
+unreliable,one-sided,known wound,Refer,1,0,0
+unreliable,one-sided,skipped,Repeat,1,0,1
+unreliable,unreadable,clear,Repeat,1,1,0
+unreliable,unreadable,known wound,Refer,1,1,0
+unreliable,unreadable,skipped,Repeat,1,1,1
+unreliable,skipped,clear,Repeat,1,1,0
+unreliable,skipped,known wound,Refer,1,1,0
+unreliable,skipped,skipped,Repeat,1,1,1
+unreliable again,captured,clear,Monitor,1,0,0
+unreliable again,captured,known wound,Refer,1,0,0
+unreliable again,captured,skipped,Monitor,1,0,1
+unreliable again,flat,clear,Monitor,1,0,0
+unreliable again,flat,known wound,Refer,1,0,0
+unreliable again,flat,skipped,Monitor,1,0,1
+unreliable again,one-sided,clear,Monitor,1,0,0
+unreliable again,one-sided,known wound,Refer,1,0,0
+unreliable again,one-sided,skipped,Monitor,1,0,1
+unreliable again,unreadable,clear,Monitor,1,1,0
+unreliable again,unreadable,known wound,Refer,1,1,0
+unreliable again,unreadable,skipped,Monitor,1,1,1
+unreliable again,skipped,clear,Monitor,1,1,0
+unreliable again,skipped,known wound,Refer,1,1,0
+unreliable again,skipped,skipped,Monitor,1,1,1
