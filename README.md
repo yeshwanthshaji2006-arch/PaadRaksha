@@ -23,7 +23,15 @@ KPR Institute of Engineering and Technology
 
 ## In 30 seconds
 
-A worker starts a visit with a local ID and selects a foot. If a reading is unclear, PaadRaksha records the reason and suggests what to do next. At the next visit, the worker can reopen the record and check the follow-up date.
+**If a person feels the weakest vibration the phone can produce, what should the worker record?**
+
+| At a glance | PaadRaksha in practice |
+|---|---|
+| **Problem** | A person with reduced sensation can miss an injury. A blank entry leaves the next worker unsure whether a check was skipped, failed or needs follow-up. |
+| **Solution** | A trained worker uses an Android phone and earphones to record vibration responses, toe pulse signals, a sole photo and the person's history. |
+| **Output** | **Normal**, **Monitor** or **Refer**, with reasons and a next step. When a reading is unclear, the app can ask for a repeat. |
+| **Access** | The screening works offline. Six languages have built-in text. Speech uses an installed voice. Gemma is optional. |
+| **Working prototype** | On a [verified Android 16 visit](docs/judge/PHONE.md), the phone reached its vibration limit. The app saved **Monitor** and the follow-up date. Both were still there after a restart. |
 
 | **6 languages** | **1 offline record** | **288 tests passed** | **₹20 proposed fee** |
 |:---:|:---:|:---:|:---:|
@@ -32,13 +40,28 @@ A worker starts a visit with a local ID and selects a foot. If a reading is uncl
 > [!IMPORTANT]
 > **Screening aid, not a diagnosis.** PaadRaksha is a supervised prototype. A clinician remains responsible for examination and care. Independent clinical validation is pending.
 
-[See the app](#a-screening-in-six-steps) · [Phone readiness](#phone-readiness) · [iQOO test plan](#iqoo-validation-plan) / [Clinician discussion](#hospital-visit-and-clinical-validation) · [Test evidence](#what-we-tested) · [How it works](#inside-the-phone) · [Clinic economics](#clinic-pilot) · [Install](#try-the-prototype) · [Source map](#explore-the-source)
+## Contents
+
+| Follow a visit | Inspect the evidence | Try it yourself |
+|---|---|---|
+| [01. The problem](#why-this-visit-matters) | [05. Phone readiness](#phone-readiness) | [09. Install the APK](#try-the-prototype) |
+| [02. Six steps on screen](#a-screening-in-six-steps) | [06. Tests and benchmarks](#what-we-tested) | [10. Build locally](#build-locally) |
+| [03. Five processing layers](#inside-the-phone) | [07. Clinician discussion](#hospital-visit-and-clinical-validation) | [11. Source map](#explore-the-source) |
+| [04. Safety and privacy](#how-the-decision-reaches-the-screen) | [08. Impact and business model](#clinic-pilot) | [12. Roadmap](#next-milestones) |
+
+---
 
 ## Why this visit matters
 
-India’s [ICMR–INDIAB study, reported in 2023](https://sansad.in/getFile/annex/262/AU1864.pdf), estimated **101 million people living with diabetes**. That number tells us the scale of diabetes in India. Our first practical question is much smaller. In one clinic, how often does a patient leave with all the findings recorded and a follow-up plan they understand?
+The [2023 ICMR-INDIAB estimate](https://www.pib.gov.in/PressReleasePage.aspx?PRID=1944600) put the number of people with diabetes in India at **101 million**. Diabetes can make a cut harder to feel and poor blood flow can slow healing. [NIDDK explains how these risks interact](https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems).
 
-Consider a worker who gets a usable toe waveform but cannot confidently feel a foot pulse. PaadRaksha keeps those observations separate. The worker can show the clinician exactly which question is still open. That is the advantage we want to test against a paper checklist.
+A [Mumbai primary health centre](https://pmc.ncbi.nlm.nih.gov/articles/PMC7412605/) reported **0% compliance with standardised foot assessment** at the start of a quality improvement project. That figure describes one centre. It gives us a practical question for a pilot. Can a worker finish the checks and leave a clear plan during a routine visit?
+
+### A field visit in practice
+
+> **Illustrative example.** A community health worker records a clear pulse waveform but is unsure whether a foot pulse can be felt by hand. The worker selects **Not sure**. At follow-up, the clinician can see both observations and knows which finding needs review.
+
+The camera recording and the manual check answer different questions. Keeping both in one offline record is the improvement we want to measure against a paper checklist.
 
 ## A screening in six steps
 
@@ -84,12 +107,19 @@ These images show one realme visit. The pulse view comes from the result summary
 
 Imagine the person taps every time the weakest vibration plays. The phone has no weaker setting to try. It can report the response count, but it cannot locate the threshold below its hardware limit. Showing that limit gives the worker a reason to seek a reference exam instead of repeating the same sequence indefinitely.
 
-| Phone component | Processing on the device | Where the method stops |
+### Five processing layers and their safeguards
+
+| Layer | What runs on the phone | How uncertainty is handled |
 |---|---|---|
-| Vibration motor and motion sensors | [QUEST](app/src/main/java/in/paadraksha/app/psychophysics/Quest.kt) adapts stimulus strength across trials. Silent turns help detect guesses. | A tap count cannot establish protective sensation. |
-| Rear camera and light | [Signal processing](app/src/main/java/in/paadraksha/app/ppg/PpgSignal.kt) evaluates changes in light from the toe over time. | Pressure, movement or exposure can spoil a recording. |
-| Sole image | [Local colour analysis](app/src/main/java/in/paadraksha/app/vision/SoleAnomaly.kt) looks for a patch that differs from nearby skin. The image model provides a second check. | Shadows, skin tone and framing can affect the result. A worker still needs to examine the foot. |
-| Local storage and speech | Room stores the record. Built-in text provides the explanation when optional generation is unavailable. | A spoken explanation requires a compatible installed voice. |
+| **1. Adaptive sensation test** | [QUEST](app/src/main/java/in/paadraksha/app/psychophysics/Quest.kt) uses earlier responses to choose the next vibration strength. | Silent trials help identify unreliable responses. A tap count alone cannot establish protective sensation. |
+| **2. Trial quality** | [Motion checks](app/src/main/java/in/paadraksha/app/sensing/TrialQuality.kt) use sensor readings to check movement and vibration delivery. | A disturbed trial can be repeated. The app shows device limitations. |
+| **3. Toe pulse** | [Signal processing](app/src/main/java/in/paadraksha/app/ppg/PpgSignal.kt) extracts a waveform. A [1D neural network](app/src/main/java/in/paadraksha/app/ppg/PpgQualityModel.kt) helps assess recording quality. | A readable waveform cannot rule out vascular disease. The worker records manual findings separately. |
+| **4. Sole photo** | [MobileNetV3-Small](app/src/main/java/in/paadraksha/app/vision/WoundClassifier.kt) scores images alongside local colour comparisons. | A mark needs agreement on the same area in [four of five frames](app/src/main/java/in/paadraksha/app/vision/BurstReview.kt). Conflicting evidence can prompt a retake. |
+| **5. Explanation** | [Gemma 4 E2B](app/src/main/java/in/paadraksha/app/explain/GemmaEngine.kt) can explain a result locally after model import. | Fixed guidance remains available if generation fails. The language model cannot change the screening decision. |
+
+### What the toe camera measures
+
+The worker places a big toe over the camera and light. The phone samples changes in brightness, filters the signal and checks for a repeating pulse. The worker can review each side and repeat a poor capture. **Signal quality describes the recording.** A 99% quality reading does not mean 99% diagnostic accuracy.
 
 ## How the decision reaches the screen
 
@@ -109,7 +139,7 @@ flowchart LR
 
 The [screening rules](app/src/main/java/in/paadraksha/app/rules/RiskEngine.kt) determine **Normal**, **Monitor**, **Refer** or a repeat request. Gemma can explain the result but cannot change it. The [clinical evidence matrix](docs/CLINICAL_EVIDENCE.md) maps each signal to its limitations and reference exam.
 
-### Languages and offline operation
+### Languages, privacy and offline operation
 
 **English · தமிழ் · हिन्दी · తెలుగు · ಕನ್ನಡ · മലയാളം**
 
@@ -187,6 +217,10 @@ The next review will ask whether a worker can explain an uncertain result and ch
 [Clinical evidence matrix](docs/CLINICAL_EVIDENCE.md) / [Proposed clinical study](docs/CLINICAL_VALIDATION_PLAN.md)
 
 ## Clinic pilot
+
+### What changes for the patient, worker and clinic?
+
+A patient should leave knowing what to do next. A worker should be able to reopen a visit and explain why a check needs repeating. A clinic owner needs evidence that better records justify the extra time and cost. The pilot below measures each of those outcomes.
 
 [Blank comparison workbook](docs/judge/Pilot-and-phone-checks.xlsx) · [Buyer and handset checklist](docs/judge/FIELD.md)
 
@@ -300,5 +334,3 @@ On macOS or Linux, use `./gradlew` in place of `.\gradlew.bat`. The APK is writt
 [Back to overview](#in-30-seconds) · [Get the prototype](https://drive.google.com/file/d/1p_Ao4yS2Ec0peXh6tkcnZ1lMCQjF-Xni/view?usp=drivesdk)
 
 </div>
-
-<!-- Add presentation and demo links after publication. -->
