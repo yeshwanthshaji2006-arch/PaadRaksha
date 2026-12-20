@@ -16,31 +16,26 @@ KPR Institute of Engineering and Technology
 
 ## In 30 seconds
 
-At a busy diabetes clinic, a patient may leave with a foot photo, a pulse reading and a verbal reminder. At the next visit, can another worker tell which checks were completed, which were uncertain and what follow-up was planned?
+**“What did you find, and what should I do next?”**
 
-**PaadRaksha brings those answers into one offline record.** A worker guides the checks on a phone, reviews the evidence behind each result and explains the next step in the patient's language.
+That is the question we want every person to be able to ask before leaving a diabetes clinic. Our Round 1 goal was to **catch the numb foot before the wound.** In Round 2 we built a way for a trained worker to check sensation, record a toe pulse signal, photograph the sole and explain which findings need follow-up, even when the clinic is offline.
 
-| | PaadRaksha in the clinic |
-|---|---|
-| **Who uses it** | A trained health worker with a compatible Android phone and earphones. |
-| **What it checks** | Vibration responses, toe pulse signal quality and a sole photo, alongside history and a manual pulse check. |
-| **What the person receives** | A plain-language explanation, actions and follow-up guidance. The worker can save a local record or share a PDF with consent. |
-| **What works offline** | All six steps and built-in explanations in English, Tamil, Hindi, Telugu, Kannada and Malayalam. |
-| **What is proven so far** | [285 automated tests passed](docs/evidence/languages-verified.json). Independent clinical validation and a paid clinic pilot are still pending. |
+The worker can start with a compatible Android phone and earphones. The patient can hear the next step in a familiar language when a voice is installed. At the next visit, the worker can return to the saved record instead of relying on memory.
+
+| **6 languages** | **1 offline record** | **285 tests passed** | **₹20 proposed fee** |
+|:---:|:---:|:---:|:---:|
+| [Built-in guidance](docs/LANGUAGES.md) | [Six guided steps](#a-screening-in-six-steps) | [Engineering results](docs/evidence/languages-verified.json) | [Per completed encounter](#clinic-pilot) |
 
 > [!IMPORTANT]
-> **Screening aid, not a diagnosis.** Use this prototype under supervision alongside the clinic's standard examination. A clear photo or captured waveform cannot rule out disease.
+> **Screening aid, not a diagnosis.** PaadRaksha is a supervised prototype. A clinician remains responsible for examination and care. Independent clinical validation is pending.
 
-[Patient journey](#a-screening-in-six-steps) · [Engineering](#inside-the-phone) · [Decision flow](#how-the-decision-reaches-the-screen) · [Installation](#try-the-prototype) · [Evidence](#what-we-tested) · [Business](#clinic-pilot) · [Team roadmap](#next-milestones)
+[See the app](#a-screening-in-six-steps) · [Phone evidence](#what-we-tested) · [How it works](#inside-the-phone) · [Clinic economics](#clinic-pilot) · [Install](#try-the-prototype) · [Source map](#explore-the-source)
 
-## From Round 1 to Round 2
+## Why this visit matters
 
-| Round 1 idea | Round 2 implementation | What a reviewer can inspect |
-|---|---|---|
-| Use the phone's vibration motor to explore sensation | Adaptive trials, silent turns, movement checks and explicit limits when a phone cannot resolve a threshold | [Trial logic](app/src/main/java/in/paadraksha/app/psychophysics/AdaptiveTest.kt) |
-| Record a pulse using the camera | Toe waveform capture with quality checks and a separate question about manually felt pulses | [Capture session](app/src/main/java/in/paadraksha/app/ppg/ToeCaptureSession.kt) |
-| Flag a possible skin mark | Check image quality, compare patches within the sole and review agreement across frames | [Photo review](app/src/main/java/in/paadraksha/app/vision/BurstReview.kt) |
-| Explain the result locally | Six languages with fixed guidance, plus optional Gemma explanations in three | [Language review](docs/LANGUAGES.md) |
+India’s [ICMR–INDIAB study, reported in 2023](https://sansad.in/getFile/annex/262/AU1864.pdf), estimated **101 million people living with diabetes**. That number tells us the scale of diabetes in India. Our first practical question is much smaller. In one clinic, how often does a patient leave with all the findings recorded and a follow-up plan they understand?
+
+Consider a worker who gets a usable toe waveform but cannot confidently feel a foot pulse. PaadRaksha keeps those observations separate. The worker can show the clinician exactly which question is still open. That is the advantage we want to test against a paper checklist.
 
 ## A screening in six steps
 
@@ -58,6 +53,15 @@ At a busy diabetes clinic, a patient may leave with a foot photo, a pulse readin
 | 04 · Skin | Frame the sole and retake unclear images | Photo observation and uncertainty |
 | 05 · Questions | Record history, symptoms and manually checked foot pulses | Answers, including uncertainty |
 | 06 · Review | Read the findings, discuss actions and save the record | Result, limitations and follow-up guidance |
+
+## From Round 1 to Round 2
+
+| Round 1 idea | Round 2 implementation | What a reviewer can inspect |
+|---|---|---|
+| Use the phone's vibration motor to explore sensation | Adaptive trials, silent turns, movement checks and explicit limits when a phone cannot resolve a threshold | [Trial logic](app/src/main/java/in/paadraksha/app/psychophysics/AdaptiveTest.kt) |
+| Record a pulse using the camera | Toe waveform capture with quality checks and a separate question about manually felt pulses | [Capture session](app/src/main/java/in/paadraksha/app/ppg/ToeCaptureSession.kt) |
+| Flag a possible skin mark | Check image quality, compare patches within the sole and review agreement across frames | [Photo review](app/src/main/java/in/paadraksha/app/vision/BurstReview.kt) |
+| Explain the result locally | Six languages with fixed guidance, plus optional Gemma explanations in three | [Language review](docs/LANGUAGES.md) |
 
 ## Inside the phone
 
@@ -98,6 +102,53 @@ All six languages have built-in text. Speech depends on installed voices. Option
 
 The app works without an internet permission. Keep records on the authorized device and share exports only with consent. Use synthetic IDs for evaluation. Keep patient photos, reports and device logs out of Git.
 
+## What we tested
+
+**A signal we could explain.** On an earlier build, one Realme RMX3853 session accepted 30 trials, including six silent turns. The participant made zero false taps on those turns and reported feeling all 22 presentations at the weakest available strength. That handset offered just seven usable vibration levels. The app could document what the person felt while leaving the exact threshold unresolved.
+
+[Handset observation and regression test](docs/HANDSET_EVIDENCE.md) · [Earlier build fingerprint](docs/evidence/nerve-response-verification.json)
+
+| Evidence | What it supports | What remains open |
+|---|---|---|
+| [Six-language release](docs/evidence/languages-verified.json) | 285 local JVM and Robolectric tests passed with zero failures or skips. Lint reported 0 errors, 62 warnings and 2 hints. | Repeat the whole visit on this APK with a physical phone. |
+| [Interface review](docs/evidence/language-large.png) | Selected large-text previews across the three added languages | Independent language review, speech availability and patient comprehension |
+| [Skin development replay](docs/SKIN_REPORT.md) | Of 10 wound-labelled examples, 3 were flagged and 7 needed another image. Of 10 normal-labelled examples, 9 cleared and 1 needed another image. | Retakes remain a major usability issue. Include every attempt in a prospective study. |
+
+See the [clinical limitations](docs/CLINICAL_LIMITATIONS.md) and [validation protocol](docs/CLINICAL_VALIDATION_PLAN.md) for the planned comparisons with reference examinations.
+
+## Clinic pilot
+
+**Who would pay?** An independent diabetes clinic owner. The worker uses the app, the clinician reviews findings, and the owner decides whether better documentation and follow-up justify the cost. We have no signed clinic, paid pilot or renewal yet.
+
+### The first 50 visits
+
+With approvals and supervision, compare **25 consecutive consenting visits using usual documentation** with **25 using usual care plus PaadRaksha**. Keep the clinical exam in both phases. Track declined visits and unsuccessful attempts. The proposed four weeks cover enrollment. Follow each referral for 30 days before comparing attendance.
+
+| Who benefits | Question to answer | How we will measure it |
+|---|---|---|
+| Patient | Can I explain the next step in my own words? | Count correct explanations among everyone asked. Report missing responses separately. |
+| Worker | Is the record more complete without slowing the queue? | Compare completed records per eligible visit, median staff minutes including cleanup, and retakes. |
+| Clinician | Did the referral lead to a visit? | Compare confirmed attendance within 30 days per referral, with unknown outcomes shown separately. |
+| Owner | Is the improvement worth paying for? | Ask for a written purchase decision, then track the first paid invoice and renewal separately. |
+
+### What ₹20 would have to buy
+
+At **100 completed encounters per month**, the proposed bill is **₹2,000**. Both feet count as one encounter. Retries, training and incomplete records are free. If staff time costs ₹300 per hour, the app must save **four minutes per completion** to cover the fee through time savings alone. If it saves less, the owner must decide what improved documentation is worth.
+
+| Illustrative monthly completions per site | Monthly bill | Contribution after ₹4 variable cost per completion | New sites needed to cover modeled year-one costs |
+|---:|---:|---:|---:|
+| 50 | ₹1,000 | ₹800 | 34 |
+| 100 | ₹2,000 | ₹1,600 | 10 |
+| 150 | ₹3,000 | ₹2,400 | 6 |
+
+These scenarios assume 12 active months per site, ₹6,000 onboarding per new clinic and ₹120,000 annual fixed costs. They exclude founder salaries, clinical validation, insurance and regulatory costs. The [three-year base case](docs/UNIT_ECONOMICS.md) still shows a **₹93,600 cumulative shortfall**. We would expand only after a paid renewal, better documentation and clinical review of discrepancies.
+
+[Buyer evidence](docs/BUSINESS_EVIDENCE.md) · [Pilot protocol](docs/PILOT_PLAN.md) · [Business case](docs/BUSINESS.md) · [Editable calculator](docs/clinic_economics.py)
+
+```sh
+python docs/clinic_economics.py --volume 100 --price 20 --months 12
+```
+
 ## Try the prototype
 
 1. Open the [prototype release](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/tag/v0.1.0-prototype) and download **PaadRaksha-Final.apk** under **Assets**. GitHub's source archives contain code.
@@ -131,31 +182,6 @@ Use JDK 17, the included Gradle wrapper and Android SDK platform **37.1**. Set t
 ```
 
 On macOS or Linux, use `./gradlew` in place of `.\gradlew.bat`. The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The app includes both LiteRT models. Training datasets, local photo fixtures and optional Gemma weights are excluded.
-
-## What we tested
-
-| Evidence | Latest recorded result |
-|---|---|
-| [Local JVM and Robolectric run](docs/evidence/languages-verified.json) | 285 passed, 0 failed, 0 skipped |
-| Android lint | 0 errors, 62 warnings, 2 hints |
-| [Large-text examples](docs/evidence/language-large.png) | Selected automated previews across three new languages |
-| Physical handset | Full six-language build retest pending |
-| [Photo development replay](docs/SKIN_REPORT.md) | 3 of 10 wound-labelled examples flagged, 7 needed another image |
-
-These engineering checks do not measure clinical accuracy. The [limitations](docs/CLINICAL_LIMITATIONS.md) and [validation plan](docs/CLINICAL_VALIDATION_PLAN.md) describe the evidence still needed.
-
-## Clinic pilot
-
-| Decision | Proposed test |
-|---|---|
-| Who buys first? | An independent diabetes clinic owner who already pays for screening staff. |
-| What counts as a sale? | One completed encounter, even when both feet are checked. No charge for retries, incomplete records or training. |
-| When does the fee make sense? | At an assumed ₹300 per staff hour, saving four minutes per completed visit offsets ₹20. Measure time across all attempts. |
-| What justifies expansion? | A paid renewal, better documentation, acceptable support costs and clinician review of discrepancies. |
-
-Would a clinic pay for a more complete screening record? The proposed pilot compares the app with paper while keeping the same clinical exam. Track staff time, incomplete attempts, documented follow-up and willingness to renew.
-
-At an **assumed ₹20 per completed encounter**, 100 completions cost a clinic ₹2,000 per month. Retries are free. The [business case](docs/BUSINESS.md) explains the assumptions and [unit economics](docs/UNIT_ECONOMICS.md). Change the assumptions locally with `python docs/clinic_economics.py --help`.
 
 ## Explore the source
 
