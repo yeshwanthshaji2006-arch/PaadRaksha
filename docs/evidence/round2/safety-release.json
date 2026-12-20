@@ -1,0 +1,47 @@
+{
+  "commit": "d3bb133e67ed0ebeb04b30df4fd1ffc3d48fefa4",
+  "url": "https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Safety.apk",
+  "sha256": "5EA656358667D79ECEEBAB117A7B73CF0B14AC0CD7A6A8C2C80DD338BC8517FA",
+  "bytes": 69465406,
+  "models": {
+    "assets/ppg_quality.tflite": "282b8e320c6331774fe6a85fdc6f1e56c0428cd70068ec518eb7c94a7576f158",
+    "assets/wound_classifier.tflite": "573ee6cb82ace5962e86e31d13aebfad25b4e150533b5f608354f21ee877b8ea"
+  },
+  "tests": {
+    "tests": 288,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "certificate": "Signer #1 certificate SHA-256 digest: 03a6dd0d2c79a5a4077ad18903a68de8b5b793b46964bef1405a6ec1b0b13158",
+  "device": "RMX3853",
+  "android": "16",
+  "cold_launch_total_ms": [
+    1384,
+    1132,
+    964
+  ],
+  "lint": "0 errors, 56 warnings, 2 hints",
+  "verification": "Fresh GitHub download, reinstall with adb install -r and installed base.apk SHA-256 comparison",
+  "build": "Signed debug, Android versionName 0.1.0, versionCode 1",
+  "phone_run": {
+    "completed": 1,
+    "photo_retake": true,
+    "toe_waveform_source": "result summary",
+    "outcome": "Monitor",
+    "restart_launch_ms": 1242,
+    "history_verified": [
+      "test ID",
+      "foot",
+      "result",
+      "next check date"
+    ],
+    "approx_seconds_from_intake_to_result": 302,
+    "approx_seconds_from_intake_to_home": 346
+  },
+  "demo": {
+    "url": "https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Phone-Demo.mp4",
+    "sha256": "A2CA8C867E377F7F91A170A1CC121FC7380371DC9C7AD1213A10285876683062",
+    "duration_seconds": 118.33
+  }
+}

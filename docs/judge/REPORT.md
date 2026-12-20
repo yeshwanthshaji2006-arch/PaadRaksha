@@ -1,5 +1,7 @@
 # Round 2 engineering report
 
+> Historical evidence. See the [published safety APK and verified phone run](PHONE.md) for current results.
+
 PaadRaksha is an offline, structured diabetic-foot screening record that makes uncertainty and follow-up visible.
 
 Base commit [90d0523](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/commit/90d05235238ee23aa8b7bce039c7286dd552d680). Source candidate only. No publication or Reskilll submission.

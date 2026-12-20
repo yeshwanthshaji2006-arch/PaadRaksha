@@ -17,7 +17,7 @@ def main():
     path = next(x[8:] for x in shell("pm","path",pkg).splitlines() if x.endswith("/base.apk"))
     actual = shell("sha256sum",path).split()[0].upper()
     expected = hashlib.sha256(args.apk.read_bytes()).hexdigest().upper() if args.apk else json.loads(
-        (Path(__file__).parent/"round2/release.json").read_text())["sha256"]
+        (Path(__file__).parent/"round2/safety-release.json").read_text())["sha256"]
     if expected != actual:
         p.error("Installed package and requested build differ")
     def number(s, pattern):

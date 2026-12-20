@@ -4,14 +4,14 @@
 
 **PaadRaksha is an offline, structured diabetic-foot screening record that makes uncertainty and follow-up visible.**
 
-[Download v0.1.0 APK](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-prototype/PaadRaksha-Final.apk) · [Five-minute test](docs/judge/TEST.md)
+[Download safety APK](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Safety.apk) · [Phone demo (1 min 58 s)](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Phone-Demo.mp4) · [Five-minute test](docs/judge/TEST.md)
 
 **Release SHA-256**
-`44239ABF28B5C5185533B59CE72700C4E3EE6F7C2385CFC2E27B91CA7A1829D5`
+`5EA656358667D79ECEEBAB117A7B73CF0B14AC0CD7A6A8C2C80DD338BC8517FA`
 
 Android 8+ · Verify the APK → open it on a test phone → choose a language → Settings → Calibrate phone. Prepare earphones. Use under supervision. Screening aid, not a diagnosis.
 
-[Build and evidence report](docs/judge/REPORT.md) · The public APK predates the source safety changes.
+[Phone test and restart](docs/judge/PHONE.md) · [Safety release verification](docs/evidence/round2/safety-release.json)
 
 ![PaadRaksha banner](docs/images/paadraksha.svg)
 
@@ -29,9 +29,9 @@ That is the question we want every person to be able to ask before leaving a dia
 
 The worker can start with a compatible Android phone and earphones. The patient can hear the next step in a familiar language when a voice is installed. At the next visit, the worker can return to the saved record instead of relying on memory.
 
-| **6 languages** | **1 offline record** | **285 tests passed** | **₹20 proposed fee** |
+| **6 languages** | **1 offline record** | **288 tests passed** | **₹20 proposed fee** |
 |:---:|:---:|:---:|:---:|
-| [Built-in guidance](docs/LANGUAGES.md) | [Six guided steps](#a-screening-in-six-steps) | [Engineering results](docs/evidence/languages-verified.json) | [Per completed encounter](#clinic-pilot) |
+| [Built-in guidance](docs/LANGUAGES.md) | [Six guided steps](#a-screening-in-six-steps) | [Engineering results](docs/evidence/round2/safety-release.json) | [Per completed encounter](#clinic-pilot) |
 
 > [!IMPORTANT]
 > **Screening aid, not a diagnosis.** PaadRaksha is a supervised prototype. A clinician remains responsible for examination and care. Independent clinical validation is pending.
@@ -111,12 +111,14 @@ The app works without an internet permission. Keep records on the authorized dev
 
 ## What we tested
 
+**One completed visit on the safety APK.** The first sole photo needed a retake. The second passed. The phone could not measure the exact vibration threshold, so the result stayed **Monitor** with a suggested follow-up exam. After a force-stop and restart, the same record and follow-up date appeared in History. [See the phone test and capture limits](docs/judge/PHONE.md).
+
 | Evidence source | Scope |
 |---|---|
-| [Public release](docs/evidence/round2/release.json) | Signed debug APK. Realme RMX3853 reported 30 accepted vibration trials, zero retries, 22/22 weakest responses, two captured waveforms, clear photo output and Monitor. Home count rose from two to three. No raw personal media published. |
+| [Earlier release](docs/evidence/round2/release.json) | Signed debug APK. Realme RMX3853 reported 30 accepted vibration trials, zero retries, 22/22 weakest responses, two captured waveforms, clear photo output and Monitor. Home count rose from two to three. No raw personal media published. |
 | [Synthetic QA](docs/judge/TEST.md) | Separate handset test package with injected nerve data, interrupted toes and skipped photo. Seven tests passed separately from the one capture test. |
-| Android 16 emulator | System-service failures blocked the current release installation. Previous launch results cannot establish a fix. |
-| Local candidate | Additional safety guards and regression tests, separate from the public binary. |
+| Android 16 emulator | System-service failures blocked an earlier installation attempt. Previous launch results cannot establish a fix. |
+| [Safety release](docs/evidence/round2/safety-release.json) | Additional safety guards, 288 passing tests and a verified installation on a Realme RMX3853 with Android 16. Three cold launches took 1,384, 1,132 and 964 ms. |
 | Planned clinical work | Independent reference exams, language review and supervised clinic pilot require external evidence. |
 
 
@@ -175,7 +177,7 @@ python docs/clinic_economics.py --volume 100 --price 20 --months 12
 
 ## Try the prototype
 
-1. Open the [prototype release](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/tag/v0.1.0-prototype) and download **PaadRaksha-Final.apk** under **Assets**. GitHub's source archives contain code.
+1. Open the [prototype release](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/tag/v0.1.0-safety) and download **PaadRaksha-Safety.apk** under **Assets**. GitHub's source archives contain code.
 2. On an Android 8+ phone, select a language and run the phone check and calibration in Settings. Prepare earphones and even lighting.
 3. Start a screening using a test ID. Review incomplete readings and try the repeat path before saving.
 
@@ -185,11 +187,11 @@ python docs/clinic_economics.py --volume 100 --price 20 --months 12
 SHA-256 for the published file
 
 ```text
-44239ABF28B5C5185533B59CE72700C4E3EE6F7C2385CFC2E27B91CA7A1829D5
+5EA656358667D79ECEEBAB117A7B73CF0B14AC0CD7A6A8C2C80DD338BC8517FA
 ```
 
 ```powershell
-Get-FileHash .\PaadRaksha-Final.apk -Algorithm SHA256
+Get-FileHash .\PaadRaksha-Safety.apk -Algorithm SHA256
 ```
 
 A locally rebuilt debug APK may have a different signing key and digest.
@@ -220,7 +222,7 @@ On macOS or Linux, use `./gradlew` in place of `.\gradlew.bat`. The APK is writt
 ## Next milestones
 
 - [x] Publish a signed prototype APK, source, automated tests and reproducible build instructions.
-- [ ] Verify the local candidate on two phones, including restart and interrupted screening recovery.
+- [ ] Verify the safety release on a second phone, including restart and interrupted screening recovery.
 - [ ] Review the new translations with native-speaking clinicians and test comprehension with users.
 - [ ] Compare each signal with its reference exam under the [independent study plan](docs/CLINICAL_VALIDATION_PLAN.md).
 - [ ] Test the [one-clinic pilot](docs/PILOT_PLAN.md) and record an actual purchasing decision.
@@ -237,7 +239,7 @@ On macOS or Linux, use `./gradlew` in place of `.\gradlew.bat`. The APK is writt
 
 **PaadRaksha · KPR Institute of Engineering and Technology**
 
-[Back to overview](#in-30-seconds) · [Get the prototype](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/tag/v0.1.0-prototype)
+[Back to overview](#in-30-seconds) · [Get the prototype](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/tag/v0.1.0-safety)
 
 </div>
 

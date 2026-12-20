@@ -1,5 +1,7 @@
 # What one handset could measure
 
+> Historical evidence. See the [published safety APK and verified phone run](judge/PHONE.md) for current results.
+
 **Scope** — One session on a Realme RMX3853 using the earlier [NerveResponse debug build](evidence/nerve-response-verification.json). These figures come from the team's development notes. They are descriptive observations on one phone. The [six-language APK](evidence/languages-verified.json) needs its own repeat run.
 
 | Reading | Observed |

@@ -4,16 +4,16 @@ Use a consenting adult for physical testing. Prepare a compatible Android phone,
 
 | Time | Screen or evidence | Expected behaviour |
 |---|---|---|
-| 0:00–0:40 | Check the [release digest](../evidence/round2/release.json), switch on airplane mode with Wi-Fi off and open the app. | The language picker or Home is available offline. |
+| 0:00–0:40 | Check the [release digest](../evidence/round2/safety-release.json), switch on airplane mode with Wi-Fi off and open the app. | The language picker or Home is available offline. |
 | 0:40–1:30 | Settings → Phone check → Calibrate phone. Inspect the actual phone limits. | Unsupported or limited hardware must stay visible. Do not force a normal result. |
 | 1:30–2:15 | Start screening → 9001 → Left → Next. Inspect earphones and foot position. | The patient is prompted to tap once for a felt vibration. Never invent responses in a real visit. |
-| 2:15–3:55 | Review the [synthetic fixture](#synthetic-data-and-scope). Follow Repeat left toe → Start → Next → Skip photo → Questions → See result. | A second interruption leaves an uncertain reading. The example shows Refer and a missing photo. |
-| 3:55–4:30 | Review the sample actions and the limits of the evidence. | The QA test asserts Save and finish. Persistence after restarting the exact release remains unverified. |
+| 2:15–4:15 | Watch the [narrated phone demo](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Phone-Demo.mp4). | See the photo retake, the hardware limit, Monitor and the follow-up action. |
+| 4:15–4:30 | Inspect the [restart check](PHONE.md). | The saved result and next check date survived a process restart on the tested phone. |
 | 4:30–5:00 | [Pilot economics](../BUSINESS.md). Compare 100 versus 50 monthly completions. | The model needs 10 versus 34 new full-year sites at the assumed ₹20 fee. No buyer has committed. |
 
-## Short narration
+## Separate QA scenario
 
-“When another worker opens a record, a blank box cannot tell them if a signal failed, a photo was skipped or a patient needs review. PaadRaksha makes those differences visible. We can retry just the left toe. Even if that fails, the worker continues, records what is uncertain and explains the next action in a familiar language. Our next test is whether a clinic can document more visits and close more follow-ups at a cost it will pay.”
+The scenario below uses injected data in a test package. The linked video shows a physical visit with a different result.
 
 ## Synthetic data and scope
 
