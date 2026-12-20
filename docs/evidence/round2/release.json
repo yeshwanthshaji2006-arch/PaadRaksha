@@ -1,0 +1,27 @@
+{
+  "url": "https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-prototype/PaadRaksha-Final.apk",
+  "sha256": "44239ABF28B5C5185533B59CE72700C4E3EE6F7C2385CFC2E27B91CA7A1829D5",
+  "bytes": 69934235,
+  "manifest": [
+    "package: name='in.paadraksha.app' versionCode='1' versionName='0.1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+    "sdkVersion:'26'",
+    "targetSdkVersion:'37'",
+    "uses-permission: name='android.permission.VIBRATE'",
+    "uses-permission: name='android.permission.HIGH_SAMPLING_RATE_SENSORS'",
+    "uses-permission: name='android.permission.CAMERA'",
+    "uses-permission: name='android.permission.RECORD_AUDIO'",
+    "uses-permission: name='android.permission.FOREGROUND_SERVICE'",
+    "uses-permission: name='android.permission.FOREGROUND_SERVICE_DATA_SYNC'",
+    "uses-permission: name='android.permission.WAKE_LOCK'",
+    "uses-permission: name='android.permission.ACCESS_NETWORK_STATE'",
+    "uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'",
+    "uses-permission: name='in.paadraksha.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'",
+    "application-debuggable",
+    "native-code: 'arm64-v8a' 'x86_64'"
+  ],
+  "certificate": "Signer #1 certificate SHA-256 digest: 03a6dd0d2c79a5a4077ad18903a68de8b5b793b46964bef1405a6ec1b0b13158",
+  "models": {
+    "assets/ppg_quality.tflite": "282b8e320c6331774fe6a85fdc6f1e56c0428cd70068ec518eb7c94a7576f158",
+    "assets/wound_classifier.tflite": "573ee6cb82ace5962e86e31d13aebfad25b4e150533b5f608354f21ee877b8ea"
+  }
+}

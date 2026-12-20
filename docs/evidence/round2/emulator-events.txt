@@ -1,0 +1,7 @@
+12-20 13:16:15.890   643  1482 I am_anr  : [0,1378,com.android.networkstack.process,680050253,executing service com.google.android.networkstack.tethering/com.android.networkstack.tethering.TetheringService, waited 20089ms]
+12-20 13:16:28.139   643  1482 I am_anr  : [0,1284,com.android.systemui,550026765,Process ProcessRecord{fc05131 1284:com.android.systemui/u0a181} failed to complete startup]
+12-20 13:17:07.897   643  1482 I am_anr  : [0,1411,com.android.phone,952647245,Process ProcessRecord{214a1f6 1411:com.android.phone/1001} failed to complete startup]
+12-20 13:17:53.937   643  1482 I am_anr  : [0,643,system,818462217,Broadcast of Intent { act=android.intent.action.USER_STARTING flg=0x40000010 cmp=android/com.android.server.locksettings.LockSettingsService$2 (has extras) }]
+12-20 13:18:10.791   643   691 W Watchdog: *** WATCHDOG KILLING SYSTEM PROCESS: Blocked in handler on main thread (main) for 60s
+12-20 13:21:50.948  1952  2385 I am_anr  : [0,2299,com.android.systemui,550026765,Process ProcessRecord{c33581e 2299:com.android.systemui/u0a181} failed to complete startup]
+12-20 13:24:34.736  2536  3071 I am_anr  : [0,2864,com.android.systemui,550026765,Process ProcessRecord{18b94f8 2864:com.android.systemui/u0a181} failed to complete startup]

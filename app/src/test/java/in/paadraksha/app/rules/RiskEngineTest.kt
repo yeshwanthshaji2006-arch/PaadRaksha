@@ -14,7 +14,7 @@ class RiskEngineTest {
     private val today = LocalDate.of(2026, 12, 14)
     private val normalNerve = 12.0
     private val lopsNerve = 31.0
-    private val base = RiskInput(TestOutcome.OK, normalNerve, false, Answer.YES, toePulse = ToePulseResult.CAPTURED)
+    private val base = RiskInput(TestOutcome.OK, normalNerve, false, Answer.YES, toePulse = ToePulseResult.CAPTURED, photoDone = true, acceptedNerveTrials = 30)
     private fun decide(i: RiskInput) = RiskEngine.decide(i, cfg, today)
 
     @Test fun isolatedPhotoSignalRequiresReviewToday() {

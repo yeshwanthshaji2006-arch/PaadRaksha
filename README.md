@@ -1,16 +1,23 @@
 <div align="center">
 
-![PaadRaksha · Offline diabetic foot screening · iQOO Builders Cup Round 2](docs/images/paadraksha.svg)
+# PaadRaksha
 
-# PaadRaksha · பாதரக்ஷா · पादरक्षा
+**PaadRaksha is an offline, structured diabetic-foot screening record that makes uncertainty and follow-up visible.**
 
-**Can a health worker check a foot, explain the findings and plan follow-up when the clinic has no signal?**
+[Download v0.1.0 APK](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-prototype/PaadRaksha-Final.apk) · [Five-minute test](docs/judge/TEST.md)
+
+**Release SHA-256**
+`44239ABF28B5C5185533B59CE72700C4E3EE6F7C2385CFC2E27B91CA7A1829D5`
+
+Android 8+ · Verify the APK → open it on a test phone → choose a language → Settings → Calibrate phone. Prepare earphones. Use under supervision. Screening aid, not a diagnosis.
+
+[Build and evidence report](docs/judge/REPORT.md) · The public APK predates the source safety changes.
+
+![PaadRaksha banner](docs/images/paadraksha.svg)
 
 iQOO Builders Cup India Edition · HealthTech track · Round 2 prototype<br>
 **Yeshwanth S · Sandeep L · Varun C**<br>
 KPR Institute of Engineering and Technology
-
-[**Download Android APK**](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-prototype/PaadRaksha-Final.apk)　·　[**View release**](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/tag/v0.1.0-prototype)　·　[**Build locally**](#build-locally)
 
 </div>
 
@@ -104,13 +111,22 @@ The app works without an internet permission. Keep records on the authorized dev
 
 ## What we tested
 
+| Evidence source | Scope |
+|---|---|
+| [Public release](docs/evidence/round2/release.json) | Signed debug APK. Realme RMX3853 reported 30 accepted vibration trials, zero retries, 22/22 weakest responses, two captured waveforms, clear photo output and Monitor. Home count rose from two to three. No raw personal media published. |
+| [Synthetic QA](docs/judge/TEST.md) | Separate handset test package with injected nerve data, interrupted toes and skipped photo. Seven tests passed separately from the one capture test. |
+| Android 16 emulator | System-service failures blocked the current release installation. Previous launch results cannot establish a fix. |
+| Local candidate | Additional safety guards and regression tests, separate from the public binary. |
+| Planned clinical work | Independent reference exams, language review and supervised clinic pilot require external evidence. |
+
+
 **A signal we could explain.** On an earlier build, one Realme RMX3853 session accepted 30 trials, including six silent turns. The participant made zero false taps on those turns and reported feeling all 22 presentations at the weakest available strength. That handset offered just seven usable vibration levels. The app could document what the person felt while leaving the exact threshold unresolved.
 
 [Handset observation and regression test](docs/HANDSET_EVIDENCE.md) · [Earlier build fingerprint](docs/evidence/nerve-response-verification.json)
 
 | Evidence | What it supports | What remains open |
 |---|---|---|
-| [Six-language release](docs/evidence/languages-verified.json) | 285 local JVM and Robolectric tests passed with zero failures or skips. Lint reported 0 errors, 62 warnings and 2 hints. | Repeat the whole visit on this APK with a physical phone. |
+| [Six-language release](docs/evidence/languages-verified.json) | 285 local JVM and Robolectric tests passed with zero failures or skips. Lint reported 0 errors, 62 warnings and 2 hints. | A Realme RMX3853 run reached Monitor with the verified release. Steps 2–6 were captured. Repeat on a second handset. |
 | [Interface review](docs/evidence/language-large.png) | Selected large-text previews across the three added languages | Independent language review, speech availability and patient comprehension |
 | [Skin development replay](docs/SKIN_REPORT.md) | Of 10 wound-labelled examples, 3 were flagged and 7 needed another image. Of 10 normal-labelled examples, 9 cleared and 1 needed another image. | Retakes remain a major usability issue. Include every attempt in a prospective study. |
 
@@ -196,7 +212,7 @@ On macOS or Linux, use `./gradlew` in place of `.\gradlew.bat`. The APK is writt
 ## Next milestones
 
 - [x] Publish a signed prototype APK, source, automated tests and reproducible build instructions.
-- [ ] Repeat a complete screening on the six-language build and test recovery after interruptions.
+- [ ] Verify the local candidate on two phones, including restart and interrupted screening recovery.
 - [ ] Review the new translations with native-speaking clinicians and test comprehension with users.
 - [ ] Compare each signal with its reference exam under the [independent study plan](docs/CLINICAL_VALIDATION_PLAN.md).
 - [ ] Test the [one-clinic pilot](docs/PILOT_PLAN.md) and record an actual purchasing decision.

@@ -13,6 +13,8 @@ internal object BurstReview {
     fun decide(frames: List<SkinFrame>): SkinVote? {
         if (frames.size != 5 || frames.any { it.model.score !in 0f..1f }) return null
         if (frames.none { it.patch != null }) {
+            // Border-dependent evidence cannot establish a clear photo.
+            if (frames.any { it.model.edgeSensitive == true }) return null
             // Extreme full-frame disagreement abstains. It cannot produce a mark.
             if (frames.count { it.model.score >= DISAGREEMENT } >= 4) return null
             val i = frames.indices.sortedBy { frames[it].model.score }[2]

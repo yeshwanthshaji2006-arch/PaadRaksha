@@ -278,7 +278,7 @@ fun PhotoScreen(c: AppContainer, onDone: () -> Unit) {
                     }
                 }
                 val r = result
-                val showMark = r?.flagged == true
+                val showMark = r != null && c.draft.woundFlag == true
                 Banner(stringResource(when {
                     r == null -> R.string.skin_unclear
                     showMark -> R.string.photo_flagged

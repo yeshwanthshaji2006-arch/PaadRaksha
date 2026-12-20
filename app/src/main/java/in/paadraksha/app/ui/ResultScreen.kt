@@ -88,7 +88,11 @@ import java.util.Locale
 class ResultViewModel(private val c: AppContainer) : ViewModel() {
     val lang: AppLanguage = c.prefs.language
     val config = c.config(demo = c.draft.demo)
-    val draft = c.draft
+    val draft = c.draft.let {
+        // Preserve a prior positive. Never present an uncertain negative as clear.
+        if (it.woundFlag == false && (it.photoConflict || it.photoEdgeSensitive))
+            it.copy(woundFlag = null) else it
+    }
     /** Normal / Monitor / Refer and actions: fixed rules, see RiskEngine. */
     val risk: RiskDecision = RiskEngine.decide(
         RiskInput(
@@ -329,7 +333,8 @@ fun RiskSummary(risk: RiskDecision, draft: `in`.paadraksha.app.Draft, photoText:
             null -> R.string.pad_not_done
         }
         val toe = when (draft.toePulse) {
-            ToePulseResult.CAPTURED, ToePulseResult.NO_WARNING, ToePulseResult.WARNING -> R.string.toe_captured
+            ToePulseResult.CAPTURED, ToePulseResult.NO_WARNING -> R.string.toe_captured
+            ToePulseResult.WARNING -> R.string.toe_row_unreadable
             ToePulseResult.ONE_SIDED -> R.string.toe_row_one_sided
             ToePulseResult.FLAT -> R.string.toe_row_flat
             ToePulseResult.CANNOT_READ -> R.string.toe_row_unreadable

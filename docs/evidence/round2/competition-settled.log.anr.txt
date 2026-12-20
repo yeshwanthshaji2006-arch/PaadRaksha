@@ -1,0 +1,2 @@
+12-19 14:48:15.685   644  3559 I am_anr  : [0,3315,in.paadraksha.app.screeningqa,549994054,Process ProcessRecord{e47562a 3315:in.paadraksha.app.screeningqa/u0a211} failed to complete startup]
+12-19 14:54:39.244   644  4743 I am_anr  : [0,4729,in.paadraksha.app,552091206,Process ProcessRecord{ce5183f 4729:in.paadraksha.app/u0a213} failed to complete startup]

@@ -42,7 +42,7 @@ class DecisionTableTest {
         }
         return RiskEngine.decide(
             RiskInput(
-                nerveOutcome = outcome, thresholdLevel = level, isRepeatAttempt = repeat, pulsesFelt = Answer.YES,
+                nerveOutcome = outcome, acceptedNerveTrials = 30, thresholdLevel = level, isRepeatAttempt = repeat, pulsesFelt = Answer.YES,
                 activeWound = ph == Photo.MARK, toePulse = p.r, photoDone = ph != Photo.SKIPPED,
             ),
             cfg, today,

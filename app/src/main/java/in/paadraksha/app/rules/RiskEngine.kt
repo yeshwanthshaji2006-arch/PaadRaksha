@@ -68,7 +68,7 @@ data class RiskInput(
     /** Camera toe pulse. Can only raise a result to MONITOR, never lower it. */
     val toePulse: ToePulseResult = ToePulseResult.NOT_DONE,
     /** True when the photo check gave clear / mark; false when skipped, not installed or not run. */
-    val photoDone: Boolean = true,
+    val photoDone: Boolean = false,
     val numbness: Boolean = false,
     val burning: Boolean = false,
     val photoFlag: Boolean = false,
@@ -106,17 +106,21 @@ object RiskEngine {
 
     fun decide(input: RiskInput, config: TestConfig, today: LocalDate): RiskDecision {
         // Nerve sub-result: the existing rule table, fed with nerve-related inputs only.
+        // A numeric estimate without accepted observations is not a measured threshold.
+        val observed = input.nerveOutcome.takeUnless {
+            it == TestOutcome.OK && input.acceptedNerveTrials <= 0
+        }
         val nerve = RuleEngine.decide(
             RuleInput(
                 acceptedNerveTrials = input.acceptedNerveTrials,
-                outcome = input.nerveOutcome, thresholdLevel = input.thresholdLevel,
+                outcome = observed, thresholdLevel = input.thresholdLevel,
                 isRepeatAttempt = input.isRepeatAttempt, woundFlag = null,
                 pastUlcer = false, pastAmputation = false,
                 numbness = input.numbness, burning = input.burning,
             ),
             config, today,
         )
-        val nerveOk = input.nerveOutcome == TestOutcome.OK && input.thresholdLevel?.let { it.isFinite() && it >= 0.0 } == true
+        val nerveOk = observed == TestOutcome.OK && input.thresholdLevel?.let { it.isFinite() && it >= 0.0 } == true
         val lops = when {
             !nerveOk -> Finding.UNKNOWN
             input.thresholdLevel!! > config.referAboveLevel -> Finding.PRESENT
@@ -147,7 +151,9 @@ object RiskEngine {
             actions += if (nerve.category == Category.REPEAT) Action.REPEAT_NERVE_TEST else Action.MONOFILAMENT_EXAM
         }
         if (pad == Finding.UNKNOWN) actions += Action.PULSE_DOPPLER_CHECK
-        val toeConcern = input.toePulse == ToePulseResult.FLAT || input.toePulse == ToePulseResult.ONE_SIDED
+        val toeConcern = input.toePulse in setOf(
+            ToePulseResult.FLAT, ToePulseResult.ONE_SIDED, ToePulseResult.WARNING,
+        )
         if (toeConcern) actions += Action.PULSE_DOPPLER_CHECK
         if (deformity) actions += Action.FOOTWEAR_DEFORMITY_REVIEW
         actions += Action.DAILY_FOOT_CHECK
