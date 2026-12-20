@@ -16,7 +16,7 @@ KPR Institute of Engineering and Technology
 
 ## Quick Links
 
-- **[View the Round 2 pitch deck](https://drive.google.com/file/d/1oA5f0JxP5DF-puNE_WSgFgxNs5PA3SVy/view?usp=drivesdk)** · PDF on Google Drive
+- **[View the Round 2 pitch deck](https://drive.google.com/file/d/1PBIZ2jXFCsnaTqk2d19pmaxMwnIfzlfu/view?usp=drivesdk)** · PDF on Google Drive
 - **[Download the Android app](https://drive.google.com/file/d/1p_Ao4yS2Ec0peXh6tkcnZ1lMCQjF-Xni/view?usp=drivesdk)** · Google Drive · Android 8+
 - **[Watch the prototype demo](https://youtu.be/kKPWmb8m49c)** · YouTube · [Jump to the live screening at 2:31](https://youtu.be/kKPWmb8m49c?t=151)
 - **[Watch the team video](https://www.youtube.com/watch?v=XxWUhSQ3NJ0)** · YouTube
