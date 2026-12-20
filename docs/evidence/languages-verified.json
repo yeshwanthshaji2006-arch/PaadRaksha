@@ -1,0 +1,25 @@
+{
+  "apk": "APKs\\PaadRaksha-6Languages-20261220-0856.apk",
+  "sha256": "44239ABF28B5C5185533B59CE72700C4E3EE6F7C2385CFC2E27B91CA7A1829D5",
+  "signature": "Signer #1 certificate SHA-256 digest: 03a6dd0d2c79a5a4077ad18903a68de8b5b793b46964bef1405a6ec1b0b13158",
+  "tests": {
+    "tests": 285,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "files": [
+    "app/src/main/java/in/paadraksha/app/explain/FallbackText.kt",
+    "app/src/main/java/in/paadraksha/app/explain/GemmaEngine.kt",
+    "app/src/main/java/in/paadraksha/app/explain/PromptBuilder.kt",
+    "app/src/main/java/in/paadraksha/app/explain/RiskExplain.kt",
+    "app/src/main/java/in/paadraksha/app/ui/DevScreens.kt",
+    "app/src/main/java/in/paadraksha/app/ui/ResultScreen.kt",
+    "app/src/main/java/in/paadraksha/app/ui/ScreeningDesign.kt",
+    "app/src/main/java/in/paadraksha/app/ui/SetupScreens.kt",
+    "app/src/main/java/in/paadraksha/app/ui/Theme.kt",
+    "app/src/main/res/values-kn/strings.xml",
+    "app/src/main/res/values-ml/strings.xml",
+    "app/src/main/res/values-te/strings.xml"
+  ]
+}

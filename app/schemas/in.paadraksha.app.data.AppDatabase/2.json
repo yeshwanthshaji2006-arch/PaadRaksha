@@ -1,0 +1,425 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "225179c26489fc94ba103742e1a0a998",
+    "entities": [
+      {
+        "tableName": "calibration",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`amplitude` INTEGER NOT NULL, `energyRise` REAL NOT NULL, `sampleRateHz` REAL NOT NULL, `createdAtMillis` INTEGER NOT NULL, PRIMARY KEY(`amplitude`))",
+        "fields": [
+          {
+            "fieldPath": "amplitude",
+            "columnName": "amplitude",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "energyRise",
+            "columnName": "energyRise",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sampleRateHz",
+            "columnName": "sampleRateHz",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMillis",
+            "columnName": "createdAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "amplitude"
+          ]
+        }
+      },
+      {
+        "tableName": "duty_calibration",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`onMs` INTEGER NOT NULL, `offMs` INTEGER NOT NULL, `energyRise` REAL NOT NULL, `sampleRateHz` REAL NOT NULL, `createdAtMillis` INTEGER NOT NULL, PRIMARY KEY(`onMs`, `offMs`))",
+        "fields": [
+          {
+            "fieldPath": "onMs",
+            "columnName": "onMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "offMs",
+            "columnName": "offMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "energyRise",
+            "columnName": "energyRise",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sampleRateHz",
+            "columnName": "sampleRateHz",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMillis",
+            "columnName": "createdAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "onMs",
+            "offMs"
+          ]
+        }
+      },
+      {
+        "tableName": "screening",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `patientId` TEXT NOT NULL, `foot` TEXT NOT NULL, `createdAtMillis` INTEGER NOT NULL, `pastUlcer` INTEGER NOT NULL, `pastAmputation` INTEGER NOT NULL, `numbness` INTEGER NOT NULL, `burning` INTEGER NOT NULL, `outcome` TEXT NOT NULL, `thresholdLevel` REAL, `thresholdAmplitude` REAL, `ci95Low` REAL, `ci95High` REAL, `acceptedTrials` INTEGER NOT NULL, `blankTrials` INTEGER NOT NULL, `falseAlarms` INTEGER NOT NULL, `repeats` INTEGER NOT NULL, `woundFlag` INTEGER, `woundScore` REAL, `category` TEXT NOT NULL, `reasons` TEXT NOT NULL, `nextCheckIso` TEXT NOT NULL, `isDemo` INTEGER NOT NULL, `hapticMode` TEXT NOT NULL, `ladderLevels` INTEGER NOT NULL, `ladderLimited` INTEGER NOT NULL, `nerveCategory` TEXT NOT NULL, `riskLevel` INTEGER NOT NULL, `lops` INTEGER, `pad` INTEGER, `deformity` INTEGER NOT NULL, `deformities` TEXT NOT NULL, `kidneyFailure` INTEGER NOT NULL, `pulsesFelt` TEXT, `toePulseResult` TEXT NOT NULL, `toePulseLeftPi` REAL, `toePulseRightPi` REAL, `toePulseCorrelation` REAL, `activeWound` INTEGER NOT NULL, `actions` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "patientId",
+            "columnName": "patientId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "foot",
+            "columnName": "foot",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMillis",
+            "columnName": "createdAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pastUlcer",
+            "columnName": "pastUlcer",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pastAmputation",
+            "columnName": "pastAmputation",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "numbness",
+            "columnName": "numbness",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "burning",
+            "columnName": "burning",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "outcome",
+            "columnName": "outcome",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "thresholdLevel",
+            "columnName": "thresholdLevel",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "thresholdAmplitude",
+            "columnName": "thresholdAmplitude",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "ci95Low",
+            "columnName": "ci95Low",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "ci95High",
+            "columnName": "ci95High",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "acceptedTrials",
+            "columnName": "acceptedTrials",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "blankTrials",
+            "columnName": "blankTrials",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "falseAlarms",
+            "columnName": "falseAlarms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "repeats",
+            "columnName": "repeats",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "woundFlag",
+            "columnName": "woundFlag",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "woundScore",
+            "columnName": "woundScore",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reasons",
+            "columnName": "reasons",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nextCheckIso",
+            "columnName": "nextCheckIso",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isDemo",
+            "columnName": "isDemo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hapticMode",
+            "columnName": "hapticMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ladderLevels",
+            "columnName": "ladderLevels",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ladderLimited",
+            "columnName": "ladderLimited",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nerveCategory",
+            "columnName": "nerveCategory",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "riskLevel",
+            "columnName": "riskLevel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lops",
+            "columnName": "lops",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "pad",
+            "columnName": "pad",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "deformity",
+            "columnName": "deformity",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deformities",
+            "columnName": "deformities",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kidneyFailure",
+            "columnName": "kidneyFailure",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pulsesFelt",
+            "columnName": "pulsesFelt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "toePulseResult",
+            "columnName": "toePulseResult",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "toePulseLeftPi",
+            "columnName": "toePulseLeftPi",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "toePulseRightPi",
+            "columnName": "toePulseRightPi",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "toePulseCorrelation",
+            "columnName": "toePulseCorrelation",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "activeWound",
+            "columnName": "activeWound",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actions",
+            "columnName": "actions",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "trial",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `screeningId` INTEGER NOT NULL, `position` INTEGER NOT NULL, `attempt` INTEGER NOT NULL, `level` INTEGER, `stimulus` TEXT, `response` TEXT NOT NULL, `verdict` TEXT NOT NULL, `feedback` TEXT NOT NULL, `energyRise` REAL NOT NULL, `gyroRms` REAL NOT NULL, `accelLowP2p` REAL NOT NULL, `sampleRateHz` REAL NOT NULL, `reactionMs` INTEGER)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "screeningId",
+            "columnName": "screeningId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attempt",
+            "columnName": "attempt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "level",
+            "columnName": "level",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "stimulus",
+            "columnName": "stimulus",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "response",
+            "columnName": "response",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "verdict",
+            "columnName": "verdict",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "feedback",
+            "columnName": "feedback",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "energyRise",
+            "columnName": "energyRise",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gyroRms",
+            "columnName": "gyroRms",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accelLowP2p",
+            "columnName": "accelLowP2p",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sampleRateHz",
+            "columnName": "sampleRateHz",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reactionMs",
+            "columnName": "reactionMs",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '225179c26489fc94ba103742e1a0a998')"
+    ]
+  }
+}

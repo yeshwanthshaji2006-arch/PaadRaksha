@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original artwork: a footprint inside vibration rings. Drawn for PaadRaksha. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Vibration rings (left and right arcs) -->
+    <path android:strokeColor="#E8962E" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:pathData="M34,40 A24,24 0 0,0 34,76" />
+    <path android:strokeColor="#E8962E" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:pathData="M74,40 A24,24 0 0,1 74,76" />
+    <path android:strokeColor="#0E7C70" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:pathData="M27,34 A32,32 0 0,0 27,82" />
+    <path android:strokeColor="#0E7C70" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:pathData="M81,34 A32,32 0 0,1 81,82" />
+    <!-- Sole -->
+    <path android:fillColor="#F4EFE6"
+        android:pathData="M51,42 C58,41 63,46 62,54 C61,61 57,64 58,71 C59,77 56,82 50.5,82 C45,82 43,77 44,71 C45,64 43,60 43,53 C43,46 46,42.6 51,42 Z" />
+    <!-- Toes -->
+    <path android:fillColor="#F4EFE6" android:pathData="M49,33.5 m-4.2,0 a4.2,4.6 0 1,0 8.4,0 a4.2,4.6 0 1,0 -8.4,0" />
+    <path android:fillColor="#F4EFE6" android:pathData="M56,34.5 m-2.6,0 a2.6,2.9 0 1,0 5.2,0 a2.6,2.9 0 1,0 -5.2,0" />
+    <path android:fillColor="#F4EFE6" android:pathData="M60.5,37 m-2.2,0 a2.2,2.5 0 1,0 4.4,0 a2.2,2.5 0 1,0 -4.4,0" />
+    <path android:fillColor="#F4EFE6" android:pathData="M63.8,40.6 m-1.9,0 a1.9,2.1 0 1,0 3.8,0 a1.9,2.1 0 1,0 -3.8,0" />
+    <path android:fillColor="#F4EFE6" android:pathData="M66,45 m-1.6,0 a1.6,1.8 0 1,0 3.2,0 a1.6,1.8 0 1,0 -3.2,0" />
+    <!-- Test spot under the big-toe joint -->
+    <path android:fillColor="#E8962E" android:pathData="M51,49 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+</vector>
