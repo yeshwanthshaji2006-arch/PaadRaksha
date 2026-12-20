@@ -1,6 +1,6 @@
 # Safety release on a physical phone
 
-[Download APK](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Safety.apk) | [Narrated phone demo](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Phone-Demo.mp4) | [Hashes and measurements](../evidence/round2/safety-release.json)
+[Download APK](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Safety.apk) | [Prototype demo](https://youtu.be/kKPWmb8m49c) | [Hashes and measurements](../evidence/round2/safety-release.json)
 
 **One completed screening on a Realme GT 6T (RMX3853), Android 16.** The record survived a forced process restart. This is a software workflow check with a test ID. Clinical accuracy was outside its scope.
 
@@ -26,6 +26,6 @@
 | Intake to result / return Home | About 302 / 346 seconds from capture timestamps, including review time |
 | USB-powered snapshots | Battery 75% at both points, temperature 37.5 to 39.7 C, app PSS 331,628 to 170,145 KiB. These snapshots cannot establish energy cost or peak memory. |
 
-The 1 min 58 s edit uses real phone screen captures and synthesized narration. It shows the sole retake at about 0:59 and History around 1:40. Two capture gaps interrupted observation. The toe waveform status comes from the result screen. No matching app crash or ANR appeared in the available event buffer. The earlier emulator startup issue remains unconfirmed.
+The prototype video includes several screening examples. This report covers only the verified realme run. Two capture gaps interrupted observation. The toe waveform status comes from the result screen. No matching app crash or ANR appeared in the available event buffer. The earlier emulator startup issue remains unconfirmed.
 
 **External evidence required.** A second handset, mid-visit interruption recovery, independent reference exams and clinic-buyer feedback remain open. The proposed 50 visits and fee are assumptions. No clinician endorsement or pilot commitment is claimed.

@@ -40,8 +40,8 @@
     "approx_seconds_from_intake_to_home": 346
   },
   "demo": {
-    "url": "https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Phone-Demo.mp4",
-    "sha256": "A2CA8C867E377F7F91A170A1CC121FC7380371DC9C7AD1213A10285876683062",
-    "duration_seconds": 118.33
+    "url": "https://youtu.be/kKPWmb8m49c",
+    "team_video": "https://www.youtube.com/watch?v=XxWUhSQ3NJ0",
+    "android_download": "https://drive.google.com/file/d/1p_Ao4yS2Ec0peXh6tkcnZ1lMCQjF-Xni/view?usp=drivesdk"
   }
 }

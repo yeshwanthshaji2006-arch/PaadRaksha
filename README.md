@@ -1,33 +1,29 @@
 <div align="center">
 
-# PaadRaksha
+# PaadRaksha · பாதரக்ஷா · पादरक्षा
 
-**PaadRaksha is an offline, structured diabetic-foot screening record that makes uncertainty and follow-up visible.**
+### Catch the numb foot before the wound.
 
-[Download safety APK](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Safety.apk) · [Phone demo (1 min 58 s)](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Phone-Demo.mp4) · [Five-minute test](docs/judge/TEST.md)
+**One offline Android app helps health workers record foot sensation, toe pulse signals and skin findings, then explain the next step in six languages.**
 
-**Release SHA-256**
-`5EA656358667D79ECEEBAB117A7B73CF0B14AC0CD7A6A8C2C80DD338BC8517FA`
-
-Android 8+ · Verify the APK → open it on a test phone → choose a language → Settings → Calibrate phone. Prepare earphones. Use under supervision. Screening aid, not a diagnosis.
-
-[Phone test and restart](docs/judge/PHONE.md) · [Safety release verification](docs/evidence/round2/safety-release.json)
-
-![PaadRaksha banner](docs/images/paadraksha.svg)
-
-iQOO Builders Cup India Edition · HealthTech track · Round 2 prototype<br>
+iQOO Builders Cup India Edition · HealthTech · Round 2<br>
 **Yeshwanth S · Sandeep L · Varun C**<br>
 KPR Institute of Engineering and Technology
 
 </div>
 
+---
+
+## Quick Links
+
+- **[Download the Android app](https://drive.google.com/file/d/1p_Ao4yS2Ec0peXh6tkcnZ1lMCQjF-Xni/view?usp=drivesdk)** · Google Drive · Android 8+
+- **[Watch the prototype demo](https://youtu.be/kKPWmb8m49c)** · YouTube · [Jump to the live screening at 2:31](https://youtu.be/kKPWmb8m49c?t=151)
+- **[Watch the team video](https://www.youtube.com/watch?v=XxWUhSQ3NJ0)** · YouTube
+- **[Explore the source code](https://github.com/yeshwanthshaji2006-arch/PaadRaksha#explore-the-source)** · [Five-minute judge test](docs/judge/TEST.md) · [Phone test results](docs/judge/PHONE.md)
+
 ## In 30 seconds
 
-**“What did you find, and what should I do next?”**
-
-That is the question we want every person to be able to ask before leaving a diabetes clinic. Our Round 1 goal was to **catch the numb foot before the wound.** In Round 2 we built a way for a trained worker to check sensation, record a toe pulse signal, photograph the sole and explain which findings need follow-up, even when the clinic is offline.
-
-The worker can start with a compatible Android phone and earphones. The patient can hear the next step in a familiar language when a voice is installed. At the next visit, the worker can return to the saved record instead of relying on memory.
+A worker starts a visit with a local ID and selects a foot. If a reading is unclear, PaadRaksha records the reason and suggests what to do next. At the next visit, the worker can reopen the record and check the follow-up date.
 
 | **6 languages** | **1 offline record** | **288 tests passed** | **₹20 proposed fee** |
 |:---:|:---:|:---:|:---:|
@@ -60,7 +56,7 @@ The photo passed on the second attempt. The phone captured a toe waveform, but i
 | **Recommended follow-up** | **History after restart** |
 | ![The app suggests a monofilament exam by a health worker or doctor](docs/images/safety/action.png) | ![History shows the saved Monitor entry with its ID hidden](docs/images/safety/history.png) |
 
-Edited frames from the [1 min 58 s phone demo](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Phone-Demo.mp4). The pulse view comes from the result summary. [Read the restart check and recording limits](docs/judge/PHONE.md).
+These images show one realme visit. The pulse view comes from the result summary. [Read the restart check and recording limits](docs/judge/PHONE.md).
 
 ### What each step records
 
@@ -141,7 +137,7 @@ The team grouped the devices by price tier for this demonstration. Each row desc
 
 **Can an iQOO handset distinguish more low vibration settings?** Finer control could help when a person still feels the weakest available setting. We have no measured iQOO result yet.
 
-1. Install the [same APK](docs/evidence/round2/safety-release.json), record the model, Android version and vibration settings, then calibrate the handset.
+1. Install the [same APK](https://drive.google.com/file/d/1p_Ao4yS2Ec0peXh6tkcnZ1lMCQjF-Xni/view?usp=drivesdk), record the model, Android version and vibration settings, then calibrate the handset.
 2. Repeat three screens under consistent conditions. Compare usable levels, below-range results, silent-trial responses, capture retries, elapsed time and restart persistence using the [device test procedure](docs/evidence/phone_run.py).
 3. Assess repeatability separately from clinical accuracy. Compare threshold estimates against a calibrated reference instrument under the [study plan](docs/CLINICAL_VALIDATION_PLAN.md) before making accuracy claims.
 
@@ -239,7 +235,7 @@ python docs/clinic_economics.py --volume 100 --price 20 --months 12
 
 ## Try the prototype
 
-1. Open the [prototype release](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/tag/v0.1.0-safety) and download **PaadRaksha-Safety.apk** under **Assets**. GitHub's source archives contain code.
+1. [Download PaadRaksha.apk from Google Drive](https://drive.google.com/file/d/1p_Ao4yS2Ec0peXh6tkcnZ1lMCQjF-Xni/view?usp=drivesdk) and install it on a test phone. The [GitHub release](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/tag/v0.1.0-safety) provides a backup copy.
 2. On an Android 8+ phone, select a language and run the phone check and calibration in Settings. Prepare earphones and even lighting.
 3. Start a screening using a test ID. Review incomplete readings and try the repeat path before saving.
 
@@ -253,7 +249,7 @@ SHA-256 for the published file
 ```
 
 ```powershell
-Get-FileHash .\PaadRaksha-Safety.apk -Algorithm SHA256
+Get-FileHash .\PaadRaksha.apk -Algorithm SHA256
 ```
 
 A locally rebuilt debug APK may have a different signing key and digest.
@@ -301,7 +297,7 @@ On macOS or Linux, use `./gradlew` in place of `.\gradlew.bat`. The APK is writt
 
 **PaadRaksha · KPR Institute of Engineering and Technology**
 
-[Back to overview](#in-30-seconds) · [Get the prototype](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/tag/v0.1.0-safety)
+[Back to overview](#in-30-seconds) · [Get the prototype](https://drive.google.com/file/d/1p_Ao4yS2Ec0peXh6tkcnZ1lMCQjF-Xni/view?usp=drivesdk)
 
 </div>
 

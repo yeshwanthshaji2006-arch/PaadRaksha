@@ -7,13 +7,13 @@ Use a consenting adult for physical testing. Prepare a compatible Android phone,
 | 0:00–0:40 | Check the [release digest](../evidence/round2/safety-release.json), switch on airplane mode with Wi-Fi off and open the app. | The language picker or Home is available offline. |
 | 0:40–1:30 | Settings → Phone check → Calibrate phone. Inspect the actual phone limits. | Unsupported or limited hardware must stay visible. Do not force a normal result. |
 | 1:30–2:15 | Start screening → 9001 → Left → Next. Inspect earphones and foot position. | The patient is prompted to tap once for a felt vibration. Never invent responses in a real visit. |
-| 2:15–4:15 | Watch the [narrated phone demo](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Phone-Demo.mp4). | See the photo retake, the hardware limit, Monitor and the follow-up action. |
+| 2:15–4:15 | Watch the [prototype demo from 2:31](https://youtu.be/kKPWmb8m49c?t=151). | Follow the tap test, both toe recordings, photo check and final result. Compare with the separate Monitor case below. |
 | 4:15–4:30 | Inspect the [restart check](PHONE.md). | The saved result and next check date survived a process restart on the tested phone. |
 | 4:30–5:00 | [Pilot economics](../BUSINESS.md). Compare 100 versus 50 monthly completions. | The model needs 10 versus 34 new full-year sites at the assumed ₹20 fee. No buyer has committed. |
 
 ## Separate QA scenario
 
-The scenario below uses injected data in a test package. The linked video shows a physical visit with a different result.
+The scenario below uses injected data in a test package. The linked video includes separate physical screening examples.
 
 ## Synthetic data and scope
 
