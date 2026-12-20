@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+<title id="title">PaadRaksha</title>
+<desc id="desc">Offline diabetic foot screening. A stylized footprint and a pulse trace illustrate the guided phone checks.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#062e38"/><stop offset="1" stop-color="#046b62"/></linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#b5ffea" opacity=".16"/></pattern>
+</defs>
+<rect width="1200" height="340" rx="26" fill="url(#bg)"/>
+<rect x="690" width="505" height="340" rx="26" fill="url(#dots)"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<rect x="56" y="47" width="11" height="11" rx="3" fill="#ffb54b"/>
+<text x="81" y="60" fill="#b6f6e4" font-size="19" font-weight="bold" letter-spacing="3">iQOO BUILDERS CUP   /   ROUND 2</text>
+<text x="50" y="166" font-size="104" fill="white" font-weight="bold" letter-spacing="-4">Paad<tspan fill="#9ff0d6">Raksha</tspan></text>
+<text x="56" y="221" fill="white" font-size="34">Offline diabetic foot screening</text>
+<text x="57" y="287" fill="#b6f6e4" font-size="22">Android   ·   Six languages   ·   Guided by a health worker</text>
+</g>
+<g fill="none" stroke="#9ff0d6" opacity=".32"><circle cx="959" cy="170" r="148"/><circle cx="959" cy="170" r="128" stroke-dasharray="3 7"/><circle cx="959" cy="170" r="115"/></g>
+<g transform="translate(960 170) rotate(17)" fill="#d5fff2">
+<path d="M-44 -43 C-18 -71 44 -60 57 -25 C69 9 26 36 31 70 C36 115 -33 121 -31 77 C-29 39 -8 30 -39 5 Q-68 -18 -44 -43Z"/>
+<ellipse cx="-42" cy="-75" rx="20" ry="26"/><ellipse cx="-5" cy="-85" rx="12" ry="18"/><ellipse cx="23" cy="-79" rx="11" ry="16"/><ellipse cx="46" cy="-65" rx="10" ry="14"/><ellipse cx="64" cy="-45" rx="9" ry="12"/>
+</g>
+<path d="M695 170 H765 L784 152 L805 191 L827 113 L850 213 L869 170 H936" stroke="#ffba54" stroke-width="6" stroke-linejoin="round" fill="none"/>
+<circle cx="941" cy="170" r="12" stroke="#07564e" stroke-width="5" fill="#ffba54"/>
+</svg>

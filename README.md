@@ -1,22 +1,46 @@
 <div align="center">
 
-# PaadRaksha
+![PaadRaksha · Offline diabetic foot screening · iQOO Builders Cup Round 2](docs/images/paadraksha.svg)
 
-**Offline diabetic foot screening for trained health workers**
+# PaadRaksha · பாதரக்ஷா · पादरक्षा
 
-One Android phone guides a worker through a foot check, records what could be measured and explains the next step in the patient's language.
+**Can a health worker check a foot, explain the findings and plan follow-up when the clinic has no signal?**
 
-![Android 8+](https://img.shields.io/badge/Android-8%2B-00695C?style=flat-square)
-![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-5348A8?style=flat-square)
-![Languages](https://img.shields.io/badge/Languages-6-00695C?style=flat-square)
-![Prototype](https://img.shields.io/badge/Prototype-Clinical_review_pending-975A16?style=flat-square)
+iQOO Builders Cup India Edition · HealthTech track · Round 2 prototype<br>
+**Yeshwanth S · Sandeep L · Varun C**<br>
+KPR Institute of Engineering and Technology
 
-[**Download the APK**](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-prototype/PaadRaksha-Final.apk) · [Build locally](#build-locally) · [Test evidence](#what-we-tested) · [Clinic pilot](#clinic-pilot)
+[**Download Android APK**](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-prototype/PaadRaksha-Final.apk)　·　[**View release**](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/tag/v0.1.0-prototype)　·　[**Build locally**](#build-locally)
 
 </div>
 
+## In 30 seconds
+
+At a busy diabetes clinic, a patient may leave with a foot photo, a pulse reading and a verbal reminder. At the next visit, can another worker tell which checks were completed, which were uncertain and what follow-up was planned?
+
+**PaadRaksha brings those answers into one offline record.** A worker guides the checks on a phone, reviews the evidence behind each result and explains the next step in the patient's language.
+
+| | PaadRaksha in the clinic |
+|---|---|
+| **Who uses it** | A trained health worker with a compatible Android phone and earphones. |
+| **What it checks** | Vibration responses, toe pulse signal quality and a sole photo, alongside history and a manual pulse check. |
+| **What the person receives** | A plain-language explanation, actions and follow-up guidance. The worker can save a local record or share a PDF with consent. |
+| **What works offline** | All six steps and built-in explanations in English, Tamil, Hindi, Telugu, Kannada and Malayalam. |
+| **What is proven so far** | [285 automated tests passed](docs/evidence/languages-verified.json). Independent clinical validation and a paid clinic pilot are still pending. |
+
 > [!IMPORTANT]
-> **Screening aid, not a diagnosis.** This prototype needs independent clinical validation. A reassuring result cannot rule out a wound, loss of sensation or poor circulation. Use it under supervision alongside the clinic's usual examination.
+> **Screening aid, not a diagnosis.** Use this prototype under supervision alongside the clinic's standard examination. A clear photo or captured waveform cannot rule out disease.
+
+[Patient journey](#a-screening-in-six-steps) · [Engineering](#inside-the-phone) · [Decision flow](#how-the-decision-reaches-the-screen) · [Installation](#try-the-prototype) · [Evidence](#what-we-tested) · [Business](#clinic-pilot) · [Team roadmap](#next-milestones)
+
+## From Round 1 to Round 2
+
+| Round 1 idea | Round 2 implementation | What a reviewer can inspect |
+|---|---|---|
+| Use the phone's vibration motor to explore sensation | Adaptive trials, silent turns, movement checks and explicit limits when a phone cannot resolve a threshold | [Trial logic](app/src/main/java/in/paadraksha/app/psychophysics/AdaptiveTest.kt) |
+| Record a pulse using the camera | Toe waveform capture with quality checks and a separate question about manually felt pulses | [Capture session](app/src/main/java/in/paadraksha/app/ppg/ToeCaptureSession.kt) |
+| Flag a possible skin mark | Check image quality, compare patches within the sole and review agreement across frames | [Photo review](app/src/main/java/in/paadraksha/app/vision/BurstReview.kt) |
+| Explain the result locally | Six languages with fixed guidance, plus optional Gemma explanations in three | [Language review](docs/LANGUAGES.md) |
 
 ## A screening in six steps
 
@@ -35,7 +59,18 @@ One Android phone guides a worker through a foot check, records what could be me
 | 05 · Questions | Record history, symptoms and manually checked foot pulses | Answers, including uncertainty |
 | 06 · Review | Read the findings, discuss actions and save the record | Result, limitations and follow-up guidance |
 
-The camera and the manual pulse question are separate. A captured waveform cannot answer whether a worker felt a pulse. Likewise, a completed vibration sequence can still be outside the phone's measurable range.
+## Inside the phone
+
+### Why a completed test can still show Monitor
+
+Imagine the person taps every time the weakest vibration plays. The phone has no weaker setting to try. It can report the response count, but it cannot locate the threshold below its hardware limit. Showing that limit gives the worker a reason to seek a reference exam instead of repeating the same sequence indefinitely.
+
+| Phone component | Processing on the device | Where the method stops |
+|---|---|---|
+| Vibration motor and motion sensors | [QUEST](app/src/main/java/in/paadraksha/app/psychophysics/Quest.kt) adapts stimulus strength across trials. Silent turns help detect guesses. | A tap count cannot establish protective sensation. |
+| Rear camera and light | [Signal processing](app/src/main/java/in/paadraksha/app/ppg/PpgSignal.kt) evaluates changes in light from the toe over time. | Pressure, movement or exposure can spoil a recording. |
+| Sole image | [Local colour analysis](app/src/main/java/in/paadraksha/app/vision/SoleAnomaly.kt) looks for a patch that differs from nearby skin. The image model provides a second check. | Shadows, skin tone and framing can affect the result. A worker still needs to examine the foot. |
+| Local storage and speech | Room stores the record. Built-in text provides the explanation when optional generation is unavailable. | A spoken explanation requires a compatible installed voice. |
 
 ## How the decision reaches the screen
 
@@ -53,7 +88,7 @@ flowchart LR
   G -. fallback .-> F
 ```
 
-The rules determine **Normal**, **Monitor**, **Refer** or a repeat request. Gemma can explain the result but cannot change it. The [clinical evidence matrix](docs/CLINICAL_EVIDENCE.md) maps each signal to its limitations and reference exam.
+The [screening rules](app/src/main/java/in/paadraksha/app/rules/RiskEngine.kt) determine **Normal**, **Monitor**, **Refer** or a repeat request. Gemma can explain the result but cannot change it. The [clinical evidence matrix](docs/CLINICAL_EVIDENCE.md) maps each signal to its limitations and reference exam.
 
 ### Languages and offline operation
 
@@ -111,6 +146,13 @@ These engineering checks do not measure clinical accuracy. The [limitations](doc
 
 ## Clinic pilot
 
+| Decision | Proposed test |
+|---|---|
+| Who buys first? | An independent diabetes clinic owner who already pays for screening staff. |
+| What counts as a sale? | One completed encounter, even when both feet are checked. No charge for retries, incomplete records or training. |
+| When does the fee make sense? | At an assumed ₹300 per staff hour, saving four minutes per completed visit offsets ₹20. Measure time across all attempts. |
+| What justifies expansion? | A paid renewal, better documentation, acceptable support costs and clinician review of discrepancies. |
+
 Would a clinic pay for a more complete screening record? The proposed pilot compares the app with paper while keeping the same clinical exam. Track staff time, incomplete attempts, documented follow-up and willingness to renew.
 
 At an **assumed ₹20 per completed encounter**, 100 completions cost a clinic ₹2,000 per month. Retries are free. The [business case](docs/BUSINESS.md) explains the assumptions and [unit economics](docs/UNIT_ECONOMICS.md). Change the assumptions locally with `python docs/clinic_economics.py --help`.
@@ -125,4 +167,28 @@ At an **assumed ₹20 per completed encounter**, 100 completions cost a clinic �
 | [Documentation](docs) | Clinical, engineering and commercial evidence |
 | [Third-party notices](licenses) | Fonts and icons |
 
-<!-- Add presentation and demo links here once the materials are published. -->
+## Next milestones
+
+- [x] Publish a signed prototype APK, source, automated tests and reproducible build instructions.
+- [ ] Repeat a complete screening on the six-language build and test recovery after interruptions.
+- [ ] Review the new translations with native-speaking clinicians and test comprehension with users.
+- [ ] Compare each signal with its reference exam under the [independent study plan](docs/CLINICAL_VALIDATION_PLAN.md).
+- [ ] Test the [one-clinic pilot](docs/PILOT_PLAN.md) and record an actual purchasing decision.
+
+## Sources and credits
+
+- **Clinical context** — The [evidence matrix](docs/CLINICAL_EVIDENCE.md) links the Indian NHM guidance, ADA standards and IWGDF recommendations to specific checks and reference tests.
+- **Photo development** — Islam and colleagues, [Lower Limb and Feet Wound Image Dataset](https://doi.org/10.17632/hsj38fwnvr.3), Mendeley Data, CC BY 4.0. The [development report](docs/SKIN_REPORT.md) records sampling and retake limitations.
+- **Engineering** — Kotlin, Jetpack Compose, CameraX, Room, LiteRT and LiteRT-LM. See the [optional model setup](models/README.md) and [third-party notices](licenses).
+
+---
+
+<div align="center">
+
+**PaadRaksha · KPR Institute of Engineering and Technology**
+
+[Back to overview](#in-30-seconds) · [Get the prototype](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/tag/v0.1.0-prototype)
+
+</div>
+
+<!-- Add presentation and demo links after publication. -->
