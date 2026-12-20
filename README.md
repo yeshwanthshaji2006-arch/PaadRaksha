@@ -46,11 +46,23 @@ Consider a worker who gets a usable toe waveform but cannot confidently feel a f
 
 ## A screening in six steps
 
-| Choose a language | Position the foot | Review symptoms | Explain the result |
-|:---:|:---:|:---:|:---:|
-| ![Language picker showing six scripts](docs/images/01_language.png) | ![Vibration test with foot placement guide](docs/images/04_nerve_test.png) | ![Guided screening question](docs/images/07_questions.png) | ![Illustrative referral with next steps](docs/images/08_result_risk2.png) |
+### One visit on the safety APK
 
-*Four views from automated UI tests with simulated data. The language picker is part of setup.*
+**Realme GT 6T (RMX3853) / Android 16 / [v0.1.0-safety](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/tag/v0.1.0-safety)**
+
+The photo passed on the second attempt. The phone captured a toe waveform, but its weakest vibration was still above the estimated threshold. The app showed **Monitor** and saved the follow-up plan.
+
+| Vibration test | Pulse summary |
+|:---:|:---:|
+| ![Toe placement and vibration instructions](docs/images/safety/vibration.png) | ![Result screen lists felt foot pulses and a captured toe waveform separately](docs/images/safety/pulse.png) |
+| **Sole photo after the retake** | **Final result** |
+| ![The retaken photo passed the app check](docs/images/safety/retake.png) | ![Monitor because the exact vibration threshold could not be measured](docs/images/safety/monitor.png) |
+| **Recommended follow-up** | **History after restart** |
+| ![The app suggests a monofilament exam by a health worker or doctor](docs/images/safety/action.png) | ![History shows the saved Monitor entry with its ID hidden](docs/images/safety/history.png) |
+
+Edited frames from the [1 min 58 s phone demo](https://github.com/yeshwanthshaji2006-arch/PaadRaksha/releases/download/v0.1.0-safety/PaadRaksha-Phone-Demo.mp4). The pulse view comes from the result summary. [Read the restart check and recording limits](docs/judge/PHONE.md).
+
+### What each step records
 
 | Step | What the worker does | What the app records |
 |---|---|---|
