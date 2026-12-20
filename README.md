@@ -36,7 +36,7 @@ The worker can start with a compatible Android phone and earphones. The patient 
 > [!IMPORTANT]
 > **Screening aid, not a diagnosis.** PaadRaksha is a supervised prototype. A clinician remains responsible for examination and care. Independent clinical validation is pending.
 
-[See the app](#a-screening-in-six-steps) · [Phone evidence](#what-we-tested) · [How it works](#inside-the-phone) · [Clinic economics](#clinic-pilot) · [Install](#try-the-prototype) · [Source map](#explore-the-source)
+[See the app](#a-screening-in-six-steps) · [Phone readiness](#phone-readiness) · [Hospital visit](#hospital-visit-and-clinical-validation) · [Test evidence](#what-we-tested) · [How it works](#inside-the-phone) · [Clinic economics](#clinic-pilot) · [Install](#try-the-prototype) · [Source map](#explore-the-source)
 
 ## Why this visit matters
 
@@ -121,6 +121,18 @@ All six languages have built-in text. Speech depends on installed voices. Option
 
 The app works without an internet permission. Keep records on the authorized device and share exports only with consent. Use synthetic IDs for evaluation. Keep patient photos, reports and device logs out of Git.
 
+## Phone readiness
+
+**Our team tested screening on four Android phones spanning budget to high-end hardware.** We wanted to see how differences in vibration motors and cameras affect what a health worker can record.
+
+| Evidence | What we can report |
+|---|---|
+| Four phones across price ranges | Team-reported screening tests. The exact APK, step coverage and outcomes for the other three phones have yet to be documented individually. |
+| Realme GT 6T, Android 16 | [Verified safety APK](docs/judge/PHONE.md). Three cold starts took 0.96 to 1.38 seconds. A completed visit and its follow-up date survived an app restart. |
+| Hardware limits in practice | The Realme offered seven usable vibration levels. When the threshold fell below that range, the app explained the uncertainty and showed **Monitor**. |
+
+For a fair comparison, we will record each phone's model, Android version, APK checksum, calibration levels, capture retries, time to finish and whether History survives a restart. [Device test procedure](docs/evidence/phone_run.py)
+
 ## What we tested
 
 **One completed visit on the safety APK.** The first sole photo needed a retake. The second passed. The phone could not measure the exact vibration threshold, so the result stayed **Monitor** with a suggested follow-up exam. After a force-stop and restart, the same record and follow-up date appeared in History. [See the phone test and capture limits](docs/judge/PHONE.md).
@@ -151,6 +163,16 @@ See the [clinical limitations](docs/CLINICAL_LIMITATIONS.md) and [validation pro
 A **Monitor** label alone cannot tell the next worker whether the photo was skipped or the toe recording was unreadable. We compared a status-only summary against retaining the three check states across the [90 synthetic combinations](docs/evidence/synthetic-comparison.csv) in the [decision table](app/src/test/java/in/paadraksha/app/rules/DecisionTableTest.kt). The status uniquely identified the exact missing-check pattern in 1 of 90 cases. Retaining the three fields made it explicit in all 90 by construction. Of 78 cases with missing evidence, none had an expected Normal result.
 
 This [reproducible calculation](docs/evidence/compare.py) tests information loss in a simplified summary. A well-designed paper form can also retain the fields. We still need to measure actual retrieval time and completion rates against the clinic’s usual form.
+
+## Hospital visit and clinical validation
+
+**On 19 December 2026, our team visited a hospital to discuss PaadRaksha.** The team reports a positive response to exploring clinical validation. The scope of any agreement still needs written confirmation.
+
+| Stage | Evidence and next step |
+|---|---|
+| Hospital discussion | Initial interest reported by the team. No formal hospital endorsement or study approval is claimed. |
+| Clinical validation | Pending. Under the [independent study plan](docs/CLINICAL_VALIDATION_PLAN.md), compare each screening finding with its reference exam and document missed findings, false alarms and uncertain results. |
+| Clinic adoption | The [proposed pilot](docs/PILOT_PLAN.md) would measure documentation quality, staff time and follow-up. Pricing and purchase commitments remain unverified. |
 
 ## Clinic pilot
 
@@ -234,7 +256,7 @@ On macOS or Linux, use `./gradlew` in place of `.\gradlew.bat`. The APK is writt
 ## Next milestones
 
 - [x] Publish a signed prototype APK, source, automated tests and reproducible build instructions.
-- [ ] Verify the safety release on a second phone, including restart and interrupted screening recovery.
+- [ ] Publish comparable results for all four phones using the same safety APK, including restart and interrupted screening recovery.
 - [ ] Review the new translations with native-speaking clinicians and test comprehension with users.
 - [ ] Compare each signal with its reference exam under the [independent study plan](docs/CLINICAL_VALIDATION_PLAN.md).
 - [ ] Test the [one-clinic pilot](docs/PILOT_PLAN.md) and record an actual purchasing decision.
