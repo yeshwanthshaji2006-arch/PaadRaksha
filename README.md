@@ -93,14 +93,6 @@ These images show one realme visit. The pulse view comes from the result summary
 | 05 · Questions | Record history, symptoms and manually checked foot pulses | Answers, including uncertainty |
 | 06 · Review | Read the findings, discuss actions and save the record | Result, limitations and follow-up guidance |
 
-## From Round 1 to Round 2
-
-| Round 1 idea | Round 2 implementation | What a reviewer can inspect |
-|---|---|---|
-| Use the phone's vibration motor to explore sensation | Adaptive trials, silent turns, movement checks and explicit limits when a phone cannot resolve a threshold | [Trial logic](app/src/main/java/in/paadraksha/app/psychophysics/AdaptiveTest.kt) |
-| Record a pulse using the camera | Toe waveform capture with quality checks and a separate question about manually felt pulses | [Capture session](app/src/main/java/in/paadraksha/app/ppg/ToeCaptureSession.kt) |
-| Flag a possible skin mark | Check image quality, compare patches within the sole and review agreement across frames | [Photo review](app/src/main/java/in/paadraksha/app/vision/BurstReview.kt) |
-| Explain the result locally | Six languages with fixed guidance, plus optional Gemma explanations in three | [Language review](docs/LANGUAGES.md) |
 
 ## Inside the phone
 
